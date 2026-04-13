@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX AI — AI Advisor</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="app-sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+      <header class="app-header" id="appHeader"></header>
+      <section class="app-page">
+        <h1 class="page-title">Agentic AI Advisor</h1>
+        <p class="page-subtitle">Conversational AI assistant powered by Vertex AI (Flan-T5/Gemini). Ask questions about audience insights, model explanations, and activation recommendations.</p>
+
+        <div class="card-grid card-grid-2">
+          <!-- Full Chat Panel -->
+          <div class="card" style="min-height:600px;display:flex;flex-direction:column;">
+            <div class="card-header" style="border-bottom:1px solid var(--border-light);padding-bottom:0.75rem;">
+              <span class="card-title">🤖 AI Advisor Chat</span>
+              <span class="badge badge-green">● Online</span>
+            </div>
+            <div id="fullChatMessages" style="flex:1;overflow-y:auto;padding:1rem 0;display:flex;flex-direction:column;gap:0.75rem;">
+              <div class="ai-msg bot">
+                Welcome to the APEX AI Advisor! I have access to your complete audience data, model outputs, and campaign performance. Ask me anything — here are some suggestions:
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;padding:0.5rem 0;">
+              <span class="ai-chip" onclick="fullChat('Create a high-intent audience for Mumbai South 400001 with propensity>80 and pLTV>₹5L')">High-intent Mumbai audience</span>
+              <span class="ai-chip" onclick="fullChat('Explain the propensity score for lead L010 — Meera Joshi')">Explain L010 score</span>
+              <span class="ai-chip" onclick="fullChat('What are the projected ROI savings at ₹3.2 Cr/month spend?')">ROI savings</span>
+              <span class="ai-chip" onclick="fullChat('Show feature importance for the XGBoost propensity model')">Feature importance</span>
+              <span class="ai-chip" onclick="fullChat('Recommend bid multipliers for each audience segment')">Bid recommendations</span>
+              <span class="ai-chip" onclick="fullChat('Analyze pincode-level demand across Mumbai, Delhi, and Bengaluru')">Geo analysis</span>
+              <span class="ai-chip" onclick="fullChat('Compare segments by conversion rate and pLTV')">Segment comparison</span>
+            </div>
+            <div style="display:flex;gap:0.5rem;padding-top:0.75rem;border-top:1px solid var(--border-light);">
+              <input class="form-input" id="fullChatInput" placeholder="Ask the AI Advisor..." style="flex:1;" onkeypress="if(event.key==='Enter')sendFullChat()">
+              <button class="btn-next" onclick="sendFullChat()" style="padding:0.5rem 1rem;">Send →</button>
+            </div>
+          </div>
+
+          <!-- Right Panel — Quick Actions & Model Info -->
+          <div>
+            <!-- Explainability Panel -->
+            <div class="card mb-2">
+              <div class="card-title mb-1">🔍 Lead Explainability — SHAP Feature Importance</div>
+              <div class="form-group">
+                <label class="form-label">Select Lead for Explanation</label>
+                <select class="form-select" id="leadSelector" onchange="explainLead(this.value)">
+                  <option value="">Choose a lead...</option>
+                </select>
+              </div>
+              <div id="shapDisplay" style="display:none;margin-top:1rem;">
+                <div id="leadSummary" style="padding:1rem;background:rgba(99,102,241,0.04);border-radius:var(--radius-sm);margin-bottom:1rem;"></div>
+                <div class="card-title text-sm mb-1">Feature Contributions</div>
+                <div id="shapBars"></div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mb-2">
+              <div class="card-title mb-1">⚡ Quick Actions</div>
+              <div style="display:flex;flex-direction:column;gap:0.5rem;">
+                <button class="btn-back" style="text-align:left;width:100%;" onclick="fullChat('Generate a CSV export of high-intent leads for Customer Match')">📥 Export high-intent audience CSV</button>
+                <button class="btn-back" style="text-align:left;width:100%;" onclick="fullChat('What is the optimal budget split across segments?')">💰 Optimize budget allocation</button>
+                <button class="btn-back" style="text-align:left;width:100%;" onclick="fullChat('Which pincodes should I add to my target list?')">📍 Recommend target pincodes</button>
+                <button class="btn-back" style="text-align:left;width:100%;" onclick="fullChat('When should I retrain the propensity model?')">🔄 Retraining advice</button>
+              </div>
+            </div>
+
+            <!-- Vertex AI Integration -->
+            <div class="card">
+              <div class="card-title mb-1">☁️ Vertex AI Model Backend</div>
+              <div class="code-block" style="font-size:0.75rem;">
+<span class="comment"># Advisor powered by Vertex AI</span>
+<span class="comment"># Model: Flan-T5-XXL or Gemini Pro</span>
+<span class="comment"># Fallback: Local JS heuristics</span>
+
+<span class="keyword">from</span> google.cloud <span class="keyword">import</span> aiplatform
+
+endpoint = aiplatform.Endpoint(
+    <span class="string">"{{ENDPOINT_ID}}"</span>
+)
+
+response = endpoint.predict(
+    instances=[{
+        <span class="string">"prompt"</span>: user_query,
+        <span class="string">"context"</span>: audience_data,
+        <span class="string">"max_tokens"</span>: <span class="number">512</span>
+    }]
+)
+              </div>
+              <div class="text-xs text-muted" style="margin-top:0.5rem;">
+                Current mode: <strong style="color:var(--accent);">Local JS Simulation</strong> — Switch to Vertex AI endpoint for production.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+  <div id="aiAdvisorRoot"></div>
+
+  <script src="../js/dataSimulator.js"></script>
+  <script src="../js/uiInteractions.js"></script>
+  <script src="../js/advisorAgent.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp('advisor');
+      const vc = getVertical();
+      document.querySelector('.page-title').textContent = 'AI Advisor';
+      populateLeadSelector();
+    });
+
+    function populateLeadSelector() {
+      const sel = document.getElementById('leadSelector');
+      LEADS.forEach(l => {
+        sel.innerHTML += `<option value="${l.id}">${l.id} — ${l.city}, ${l.pincode} · Score: ${l.propensity} · ${vtSegment(l.segment)}</option>`;
+      });
+    }
+
+    function fullChat(query) {
+      const messagesEl = document.getElementById('fullChatMessages');
+      messagesEl.innerHTML += `<div class="ai-msg user">${escapeHtml(query)}</div>`;
+
+      const typingId = 'ft-' + Date.now();
+      messagesEl.innerHTML += `<div class="ai-msg bot" id="${typingId}"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      setTimeout(() => {
+        const el = document.getElementById(typingId);
+        if (el) el.remove();
+        const response = generateAdvisorResponse(query);
+        messagesEl.innerHTML += `<div class="ai-msg bot">${response}</div>`;
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }, 800 + Math.random() * 1200);
+    }
+
+    function sendFullChat() {
+      const input = document.getElementById('fullChatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = '';
+      fullChat(msg);
+    }
+
+    function explainLead(leadId) {
+      if (!leadId) { document.getElementById('shapDisplay').style.display = 'none'; return; }
+      const lead = LEADS.find(l => l.id === leadId);
+      if (!lead) return;
+
+      document.getElementById('shapDisplay').style.display = 'block';
+
+      document.getElementById('leadSummary').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <strong style="font-size:1rem;">${lead.id}</strong>
+            <div class="text-xs text-muted">${lead.city} · ${lead.pincode} · ${lead.income}</div>
+          </div>
+          <div class="score-badge ${getScoreClass(lead.propensity)}" style="width:48px;height:48px;font-size:1rem;">${lead.propensity}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;margin-top:0.75rem;font-size:0.8rem;">
+          <div>pLTV: <strong>${formatINR(lead.pltv)}</strong></div>
+          <div>Segment: <strong>${lead.segment}</strong></div>
+          <div>Source: <strong>${lead.source}</strong></div>
+        </div>
+      `;
+
+      // Simulated SHAP values
+      const features = [
+        {name: 'Page Views', value: lead.page_views, contribution: (lead.page_views / 78 * 15).toFixed(1), direction: 'positive'},
+        {name: 'Time on Site', value: lead.time_on_site + ' min', contribution: (lead.time_on_site / 312 * 13).toFixed(1), direction: 'positive'},
+        {name: 'Searches', value: lead.searches, contribution: (lead.searches / 35 * 11).toFixed(1), direction: 'positive'},
+        {name: 'Income Bracket', value: lead.income, contribution: lead.income.includes('Cr') ? '9.8' : lead.income.includes('50L') ? '6.2' : '3.5', direction: 'positive'},
+        {name: 'Property Interest', value: lead.property_interest, contribution: lead.property_interest.includes('Luxury') ? '8.4' : '4.2', direction: 'positive'},
+        {name: 'Source Channel', value: lead.source, contribution: lead.source === 'Direct' ? '7.1' : '4.8', direction: 'positive'}
+      ];
+
+      document.getElementById('shapBars').innerHTML = features.map(f => `
+        <div style="display:flex;align-items:center;gap:8px;margin:6px 0;">
+          <span style="width:110px;font-size:0.75rem;color:var(--text-body);">${f.name}</span>
+          <div style="flex:1;height:12px;background:var(--light-bg);border-radius:3px;overflow:hidden;">
+            <div style="height:100%;width:${Math.min(parseFloat(f.contribution) * 6.5, 100)}%;background:${f.direction === 'positive' ? '#10b981' : '#ef4444'};border-radius:3px;transition:width 0.8s ease;"></div>
+          </div>
+          <span style="font-size:0.72rem;font-weight:700;color:${f.direction === 'positive' ? 'var(--green)' : 'var(--red)'};">+${f.contribution}%</span>
+          <span style="font-size:0.7rem;color:var(--text-muted);">(${f.value})</span>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

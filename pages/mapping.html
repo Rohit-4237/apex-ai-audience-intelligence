@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX AI — Schema & Data Mapping</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="app-sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+      <header class="app-header" id="appHeader"></header>
+      <section class="app-page">
+        <h1 class="page-title">Data Mapping & Schema Preview</h1>
+        <p class="page-subtitle">Review the unified BigQuery customer table schema, field mappings from connected sources, and sample data rows.</p>
+
+        <!-- Schema Health -->
+        <div class="card-grid card-grid-4 mb-2">
+          <div class="stat-card"><div class="stat-label">Unified Fields</div><div class="stat-value primary" id="statUnifiedFields">—</div></div>
+          <div class="stat-card"><div class="stat-label">Source Tables</div><div class="stat-value" id="statSourceTables">—</div></div>
+          <div class="stat-card"><div class="stat-label">Match Rate</div><div class="stat-value green" id="statMatchRate">—</div></div>
+          <div class="stat-card"><div class="stat-label">Data Quality</div><div class="stat-value green" id="statDataQuality">—</div></div>
+        </div>
+
+        <!-- BigQuery DDL -->
+        <div class="card mb-2">
+          <div class="card-header">
+            <div style="display:flex;flex-direction:column;gap:0.25rem;">
+              <span class="card-title">📋 BigQuery Unified Customer Table</span>
+              <span style="font-size:0.72rem;color:var(--green);font-weight:600;display:flex;align-items:center;gap:0.35rem;">
+                <span>⚙️</span> Auto-provisioned — no action required
+              </span>
+            </div>
+            <button class="badge badge-primary" onclick="toggleElement('ddlBlock')" style="cursor:pointer;">View SQL</button>
+          </div>
+          <div class="code-block" id="ddlBlock">
+<span class="comment">-- BigQuery DDL: Unified Customer Table</span>
+<span class="keyword">CREATE TABLE</span> \`apex_ai.audience_intelligence.unified_customers\` (
+  customer_id <span class="keyword">STRING</span> <span class="keyword">NOT NULL</span>,
+  lead_id <span class="keyword">STRING</span>,
+  name <span class="keyword">STRING</span>,
+  email_hash <span class="keyword">STRING</span>,           <span class="comment">-- SHA256 hashed for privacy</span>
+  phone_hash <span class="keyword">STRING</span>,           <span class="comment">-- SHA256 hashed</span>
+  pincode <span class="keyword">STRING</span>,
+  city <span class="keyword">STRING</span>,
+  state <span class="keyword">STRING</span>,
+  income_bracket <span class="keyword">STRING</span>,
+  property_type_interest <span class="keyword">STRING</span>,
+  source_channel <span class="keyword">STRING</span>,
+  crm_lead_score <span class="keyword">FLOAT64</span>,
+  total_page_views <span class="keyword">INT64</span>,
+  total_sessions <span class="keyword">INT64</span>,
+  avg_session_duration_sec <span class="keyword">FLOAT64</span>,
+  total_searches <span class="keyword">INT64</span>,
+  brochure_downloads <span class="keyword">INT64</span>,
+  site_visit_requests <span class="keyword">INT64</span>,
+  emi_calculator_usage <span class="keyword">BOOL</span>,
+  days_since_first_visit <span class="keyword">INT64</span>,
+  last_activity_timestamp <span class="keyword">TIMESTAMP</span>,
+  ga4_user_id <span class="keyword">STRING</span>,
+  gads_click_id <span class="keyword">STRING</span>,
+  created_at <span class="keyword">TIMESTAMP</span> <span class="keyword">DEFAULT</span> <span class="keyword">CURRENT_TIMESTAMP</span>()
+)
+<span class="keyword">PARTITION BY</span> DATE(created_at)
+<span class="keyword">CLUSTER BY</span> city, pincode;
+          </div>
+        </div>
+
+        <!-- Field Mapping Table -->
+        <div class="card mb-2">
+          <div class="card-header">
+            <span class="card-title">🗂️ Field Mappings — Source → Unified</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="mappingTable">
+              <thead>
+                <tr>
+                  <th class="sortable" onclick="sortTable('mappingTable',0)">Unified Field</th>
+                  <th>Data Type</th>
+                  <th id="crmSourceHeader">CRM Source</th>
+                  <th>GA4 Source</th>
+                  <th>Google Ads Source</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>customer_id</strong></td><td><span class="badge badge-primary">STRING</span></td><td>Lead.Id</td><td>user_pseudo_id</td><td>customer_id</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>name</strong></td><td><span class="badge badge-primary">STRING</span></td><td>Lead.Name</td><td>—</td><td>—</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>email_hash</strong></td><td><span class="badge badge-primary">STRING</span></td><td>SHA256(Lead.Email)</td><td>—</td><td>SHA256(email)</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>pincode</strong></td><td><span class="badge badge-primary">STRING</span></td><td>Lead.PostalCode</td><td>geo.postal_code</td><td>geo_target</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>city</strong></td><td><span class="badge badge-primary">STRING</span></td><td>Lead.City</td><td>geo.city</td><td>geo_target_city</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>income_bracket</strong></td><td><span class="badge badge-primary">STRING</span></td><td>Lead.Income__c</td><td>—</td><td>—</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>property_type_interest</strong></td><td><span class="badge badge-primary">STRING</span></td><td>Lead.Property_Interest__c</td><td>page_category</td><td>—</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>source_channel</strong></td><td><span class="badge badge-primary">STRING</span></td><td>Lead.LeadSource</td><td>traffic_source</td><td>campaign.source</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>total_page_views</strong></td><td><span class="badge badge-cyan">INT64</span></td><td>—</td><td>COUNT(page_view)</td><td>—</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>avg_session_duration</strong></td><td><span class="badge badge-accent">FLOAT64</span></td><td>—</td><td>AVG(engagement_time)</td><td>avg_session_duration</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>total_searches</strong></td><td><span class="badge badge-cyan">INT64</span></td><td>—</td><td>COUNT(search)</td><td>search_impressions</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+                <tr><td><strong>brochure_downloads</strong></td><td><span class="badge badge-cyan">INT64</span></td><td>Lead.Downloads__c</td><td>COUNT(file_download)</td><td>—</td><td><span class="badge badge-green">✓ Mapped</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sample Data Preview -->
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex;flex-direction:column;gap:0.25rem;">
+              <span class="card-title">👁️ Sample Data Preview — Unified Customer Table</span>
+              <span style="font-size:0.72rem;color:#f59e0b;font-weight:600;display:flex;align-items:center;gap:0.35rem;">
+                🔒 Direct identifiers masked — Google Cloud DLP standard
+              </span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <span style="font-size:0.75rem;color:var(--text-muted);">Rows:</span>
+              <select id="rowCountSelect" onchange="renderPreviewTable()" style="
+                background:var(--dark-bg);color:var(--text-white);
+                border:1px solid var(--border-dark);border-radius:6px;
+                padding:0.3rem 0.5rem;font-size:0.78rem;cursor:pointer;">
+                <option value="10">10</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+              <span class="badge badge-primary" id="rowCountBadge">Showing 10 of 26,220 rows</span>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="previewTable">
+              <thead>
+                <tr>
+                  <th>customer_id</th>
+                  <th>name <span style="font-size:0.65rem;color:#f59e0b;font-weight:600;">🔒 masked</span></th>
+                  <th>pincode</th>
+                  <th>city</th>
+                  <th>income</th>
+                  <th id="previewInterestHeader">product_category</th>
+                  <th>page_views</th>
+                  <th>session_min</th>
+                  <th>searches</th>
+                </tr>
+              </thead>
+              <tbody id="previewTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+  <div id="aiAdvisorRoot"></div>
+
+  <script src="../js/dataSimulator.js"></script>
+  <script src="../js/uiInteractions.js"></script>
+  <script src="../js/advisorAgent.js"></script>
+  <script>
+    // Fields each source contributes to the unified BigQuery table.
+    // Using a Set across all connected sources deduplicates shared fields
+    // (e.g. pincode comes from both CRM and GA4 → counted only once).
+    const SOURCE_FIELD_MAP = {
+      salesforce: ['name','email_hash','phone_hash','income_bracket','property_type_interest',
+                   'crm_lead_score','pincode','city','state','source_channel','brochure_downloads'],
+      hubspot:    ['name','email_hash','phone_hash','income_bracket','property_type_interest',
+                   'crm_lead_score','pincode','city','state','source_channel','brochure_downloads'],
+      zoho:       ['name','email_hash','phone_hash','income_bracket','property_type_interest',
+                   'crm_lead_score','pincode','city','state','source_channel','brochure_downloads'],
+      ga4:        ['total_page_views','total_sessions','avg_session_duration_sec','total_searches',
+                   'days_since_first_visit','last_activity_timestamp','ga4_user_id',
+                   'pincode','city','source_channel','brochure_downloads'],
+      ga360:      ['total_page_views','total_sessions','avg_session_duration_sec','total_searches',
+                   'days_since_first_visit','last_activity_timestamp','ga4_user_id',
+                   'pincode','city','source_channel','brochure_downloads'],
+      googleads:  ['gads_click_id','source_channel','total_searches'],
+      dv360:      ['site_visit_requests','emi_calculator_usage','source_channel'],
+      cm360:      ['site_visit_requests','emi_calculator_usage','source_channel'],
+      sa360:      ['total_searches','source_channel'],
+      csv:        ['lead_id','name','email_hash','phone_hash','pincode','city','income_bracket'],
+      bigquery:   [] // destination warehouse — not a source table
+    };
+    // Always present regardless of connected sources
+    const BASE_FIELDS = ['customer_id','created_at'];
+
+    function computeSchemaStats() {
+      const connected = loadSession('connectedSources') || [];
+
+      // Unified Fields: unique field names across all connected source contributions
+      const fieldSet = new Set(BASE_FIELDS);
+      connected.forEach(s => (SOURCE_FIELD_MAP[s] || []).forEach(f => fieldSet.add(f)));
+      const unifiedFields = fieldSet.size;
+
+      // Source Tables: every connected source except BigQuery (it's the destination)
+      const sourceTables = connected.filter(s => s !== 'bigquery').length;
+
+      // Match Rate & Data Quality: computed from query execution in a real system.
+      // Shown as realistic static values here — improve slightly as more sources connect.
+      let matchRate, dataQuality;
+      if (sourceTables === 0) {
+        matchRate = '—'; dataQuality = '—';
+      } else if (sourceTables <= 2) {
+        matchRate = '91.4%'; dataQuality = 'A';
+      } else if (sourceTables <= 4) {
+        matchRate = '93.8%'; dataQuality = 'A';
+      } else {
+        matchRate = '94.2%'; dataQuality = 'A+';
+      }
+
+      document.getElementById('statUnifiedFields').textContent = unifiedFields > 2 ? unifiedFields : (connected.length ? unifiedFields : '—');
+      document.getElementById('statSourceTables').textContent  = sourceTables  || '—';
+      document.getElementById('statMatchRate').textContent     = matchRate;
+      document.getElementById('statDataQuality').textContent   = dataQuality;
+
+      // Colour the match rate and quality cells only when data is present
+      const mrEl = document.getElementById('statMatchRate');
+      const dqEl = document.getElementById('statDataQuality');
+      if (matchRate === '—') {
+        mrEl.style.color = 'var(--text-muted)';
+        dqEl.style.color = 'var(--text-muted)';
+      } else {
+        mrEl.style.color = 'var(--green)';
+        dqEl.style.color = 'var(--green)';
+      }
+    }
+
+    // Synthetic preview data — generated deterministically so rows look realistic
+    // Names are pre-masked (first initial + asterisks) — no real PII ever stored
+    function generatePreviewRows(count) {
+      const vc = getVertical();
+      const cities    = ['Mumbai','Delhi','Pune','Bengaluru','Hyderabad','Chennai','Ahmedabad','Kolkata','Jaipur','Surat'];
+      const pincodes  = ['400001','110001','411001','400053','560078','500001','600001','700001','302001','395001','411002','400002','122001','500002','600002'];
+      const incomes   = ['25L-50L','50L-1Cr','1Cr-2Cr','2Cr+'];
+      const initials  = ['A','B','D','G','H','J','K','M','N','P','R','S','T','V'];
+      const categories = vc.item_categories || ['Category A','Category B','Category C','Category D','Category E'];
+      const rows = [];
+      // Seed a simple deterministic pseudo-random
+      let seed = 42;
+      function rand(n) { seed = (seed * 1664525 + 1013904223) & 0xffffffff; return Math.abs(seed) % n; }
+
+      for (let i = 0; i < count; i++) {
+        const id      = 'L' + String(i * 3 + 1).padStart(3, '0');
+        const fi      = initials[rand(initials.length)];
+        const li      = initials[rand(initials.length)];
+        const masked  = `${fi}***** ${li}*****`;
+        const city    = cities[rand(cities.length)];
+        const pincode = pincodes[rand(pincodes.length)];
+        const income  = incomes[rand(incomes.length)];
+        const cat     = categories[rand(categories.length)];
+        const pv      = 20 + rand(80);
+        const sm      = 60 + rand(300);
+        const sr      = 5  + rand(40);
+        rows.push({ id, masked, pincode, city, income, cat, pv, sm, sr });
+      }
+      return rows;
+    }
+
+    function renderPreviewTable() {
+      const count  = parseInt(document.getElementById('rowCountSelect').value, 10);
+      const rows   = generatePreviewRows(count);
+      const tbody  = document.getElementById('previewTableBody');
+      const badge  = document.getElementById('rowCountBadge');
+      badge.textContent = `Showing ${count} of 26,220 rows`;
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td class="font-mono">${r.id}</td>
+          <td style="color:var(--text-muted);font-style:italic;">${r.masked}</td>
+          <td>${r.pincode}</td>
+          <td>${r.city}</td>
+          <td>${r.income}</td>
+          <td>${r.cat}</td>
+          <td>${r.pv}</td>
+          <td>${r.sm}</td>
+          <td>${r.sr}</td>
+        </tr>`).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp('mapping');
+      document.querySelector('.page-title').textContent = 'Data Mapping & Schema Preview';
+
+      computeSchemaStats();
+      renderPreviewTable();
+
+      // Update interest column header in preview table
+      const vc = getVertical();
+      const interestHeader = document.getElementById('previewInterestHeader');
+      if (interestHeader) interestHeader.textContent = vc.item_interest || 'product_category';
+
+      // Update CRM column header based on whichever CRM was connected
+      const connected = loadSession('connectedSources') || [];
+      const CRM_LABELS = { salesforce: 'Salesforce', hubspot: 'HubSpot', zoho: 'Zoho CRM' };
+      const connectedCRM = ['salesforce','hubspot','zoho'].find(c => connected.includes(c));
+      const crmHeader = document.getElementById('crmSourceHeader');
+      if (crmHeader) crmHeader.textContent = (connectedCRM ? CRM_LABELS[connectedCRM] : 'CRM') + ' Source';
+
+      // Relabel property-specific fields based on vertical
+      document.querySelectorAll('.data-table td').forEach(td => {
+        if (td.textContent.trim() === 'property_type_interest') td.textContent = vt('item_interest').toLowerCase().replace(/ /g,'_');
+        if (td.textContent.trim() === 'Lead.Property_Interest__c') td.textContent = 'Lead.' + vt('item_interest').replace(/ /g,'_') + '__c';
+      });
+      document.querySelectorAll('th').forEach(th => {
+        if (th.textContent.trim() === 'property_interest') th.textContent = vt('item_interest').toLowerCase().replace(/ /g,'_');
+      });
+    });
+  </script>
+</body>
+</html>

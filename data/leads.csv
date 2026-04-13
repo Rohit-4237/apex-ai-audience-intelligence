@@ -1,0 +1,26 @@
+lead_id,name,email,phone,pincode,city,state,income_bracket,property_type_interest,source,lead_score,propensity_score,pltv_inr,segment,created_date,last_activity_date,page_views,time_on_site_min,searches_count
+L001,Rajesh Sharma,rajesh.sharma@email.com,+91-9820012345,400001,Mumbai,Maharashtra,50L-1Cr,Luxury Apartment,Google Ads,92,87,1250000,High-Intent Premium,15-01-2026,08-04-2026,45,128,18
+L002,Priya Menon,priya.menon@email.com,+91-9845098765,560001,Bengaluru,Karnataka,25L-50L,2BHK Apartment,Organic Search,78,72,680000,Mid-Intent Value,22-01-2026,07-04-2026,32,86,12
+L003,Amit Patel,amit.patel@email.com,+91-9876543210,110001,Delhi,Delhi,1Cr-2Cr,Premium Villa,Referral,95,91,2450000,High-Intent Premium,05-02-2026,09-04-2026,67,245,28
+L004,Sneha Reddy,sneha.reddy@email.com,+91-9900112233,500001,Hyderabad,Telangana,15L-25L,1BHK Apartment,Facebook Ads,45,38,320000,Aspiring Buyers Tier 2,18-02-2026,05-04-2026,15,42,6
+L005,Vikram Singh,vikram.singh@email.com,+91-9811223344,110092,Delhi NCR,Delhi,50L-1Cr,3BHK Apartment,Google Ads,82,79,890000,High-Intent Premium,01-03-2026,08-04-2026,38,156,22
+L006,Ananya Krishnan,ananya.k@email.com,+91-9744556677,600001,Chennai,Tamil Nadu,25L-50L,2BHK Apartment,Organic Search,65,58,520000,Mid-Intent Value,12-03-2026,06-04-2026,22,68,9
+L007,Rohan Deshmukh,rohan.d@email.com,+91-9822334455,411001,Pune,Maharashtra,1Cr-2Cr,Luxury Penthouse,Direct,88,84,1870000,High-Intent Premium,20-01-2026,09-04-2026,52,198,25
+L008,Kavita Gupta,kavita.g@email.com,+91-9310445566,201301,Noida,Uttar Pradesh,15L-25L,2BHK Apartment,Google Ads,55,48,410000,Aspiring Buyers Tier 2,28-02-2026,04-04-2026,18,55,8
+L009,Suresh Nair,suresh.nair@email.com,+91-9447889900,560034,Bengaluru,Karnataka,50L-1Cr,3BHK Villa,Referral,76,71,780000,Mid-Intent Value,08-03-2026,07-04-2026,28,92,14
+L010,Meera Joshi,meera.j@email.com,+91-9820556677,400053,Mumbai,Maharashtra,2Cr+,Sea-View Apartment,Direct,97,94,3200000,High-Intent Premium,14-01-2026,09-04-2026,78,312,35
+L011,Arjun Rao,arjun.rao@email.com,+91-9886112233,560001,Bengaluru,Karnataka,25L-50L,Plot,Organic Search,42,35,290000,Aspiring Buyers Tier 2,25-03-2026,03-04-2026,12,38,5
+L012,Deepa Iyer,deepa.iyer@email.com,+91-9833445566,400072,Mumbai,Maharashtra,50L-1Cr,2BHK Apartment,Google Ads,71,66,620000,Mid-Intent Value,02-02-2026,08-04-2026,25,78,11
+L013,Karan Malhotra,karan.m@email.com,+91-9811667788,110048,Delhi,Delhi,1Cr-2Cr,Builder Floor,Direct,89,85,1560000,High-Intent Premium,10-02-2026,09-04-2026,48,186,20
+L014,Nisha Agarwal,nisha.a@email.com,+91-9335778899,226001,Lucknow,Uttar Pradesh,10L-15L,1BHK Apartment,Google Ads,38,29,180000,Aspiring Buyers Tier 2,15-03-2026,01-04-2026,8,25,4
+L015,Siddharth Rane,sid.rane@email.com,+91-9822990011,411014,Pune,Maharashtra,50L-1Cr,3BHK Apartment,Organic Search,74,69,730000,Mid-Intent Value,18-02-2026,06-04-2026,30,95,13
+L016,Pooja Shetty,pooja.s@email.com,+91-9845223344,560078,Bengaluru,Karnataka,1Cr-2Cr,Premium Villa,Referral,91,88,2100000,High-Intent Premium,05-01-2026,09-04-2026,58,220,27
+L017,Rahul Verma,rahul.v@email.com,+91-9810334455,110085,Delhi NCR,Delhi,25L-50L,2BHK Apartment,Google Ads,62,55,480000,Mid-Intent Value,22-03-2026,05-04-2026,20,62,10
+L018,Anjali Das,anjali.d@email.com,+91-9830445566,700001,Kolkata,West Bengal,15L-25L,2BHK Apartment,Organic Search,50,43,350000,Aspiring Buyers Tier 2,01-03-2026,02-04-2026,14,40,7
+L019,Manish Jain,manish.j@email.com,+91-9820667788,400001,Mumbai,Maharashtra,2Cr+,Luxury Duplex,Direct,96,93,2850000,High-Intent Premium,12-01-2026,09-04-2026,72,290,32
+L020,Divya Kapoor,divya.k@email.com,+91-9876001122,160017,Chandigarh,Punjab,25L-50L,3BHK Apartment,Google Ads,58,52,440000,Mid-Intent Value,08-03-2026,04-04-2026,16,50,8
+L021,Arun Kumar,arun.k@email.com,+91-9443112233,600028,Chennai,Tamil Nadu,50L-1Cr,Villa Plot,Referral,80,76,840000,High-Intent Premium,20-02-2026,08-04-2026,35,130,16
+L022,Swati Bhatt,swati.b@email.com,+91-9825334455,380001,Ahmedabad,Gujarat,15L-25L,2BHK Apartment,Google Ads,47,40,310000,Aspiring Buyers Tier 2,28-03-2026,03-04-2026,11,34,5
+L023,Nikhil Saxena,nikhil.s@email.com,+91-9312556677,110001,Delhi,Delhi,1Cr-2Cr,Penthouse,Direct,93,90,2680000,High-Intent Premium,08-01-2026,09-04-2026,62,256,30
+L024,Ritu Sharma,ritu.s@email.com,+91-9820778899,400067,Mumbai,Maharashtra,50L-1Cr,3BHK Apartment,Organic Search,73,68,700000,Mid-Intent Value,15-02-2026,07-04-2026,27,82,12
+L025,Varun Hegde,varun.h@email.com,+91-9886990011,560100,Bengaluru,Karnataka,25L-50L,2BHK Apartment,Google Ads,60,54,500000,Mid-Intent Value,05-03-2026,05-04-2026,19,58,9

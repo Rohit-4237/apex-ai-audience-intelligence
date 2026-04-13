@@ -1,0 +1,16 @@
+transaction_id,lead_id,pincode,city,property_type,property_price_inr,commission_inr,commission_pct,transaction_date,payment_mode,property_name,carpet_area_sqft,price_per_sqft
+T001,L010,400018,Mumbai,Sea-View Apartment,55000000,1100000,2.0,15-03-2026,Home Loan + Self,Oberoi Sky City Worli,2850,19298
+T002,L003,122002,Delhi NCR,Premium Villa,45000000,900000,2.0,22-02-2026,Self-Funded,DLF Camellias Gurgaon,5200,8654
+T003,L007,411014,Pune,Luxury Penthouse,32000000,640000,2.0,10-03-2026,Home Loan,Lodha Belmondo Pune,3800,8421
+T004,L001,400018,Mumbai,Luxury Apartment,18500000,370000,2.0,28-03-2026,Home Loan,Sea View Residences Worli,1650,11212
+T005,L016,560064,Bengaluru,Premium Villa,38000000,760000,2.0,05-03-2026,Home Loan + Self,Prestige Golfshire,4500,8444
+T006,L013,110048,Delhi,Builder Floor,28000000,420000,1.5,18-03-2026,Self-Funded,DLF Kings Court GK,3200,8750
+T007,L019,400013,Mumbai,Luxury Duplex,62000000,1240000,2.0,01-04-2026,Home Loan + Self,Lodha World One,3600,17222
+T008,L023,122001,Delhi NCR,Penthouse,35000000,525000,1.5,25-03-2026,Home Loan,Tata Primanti Sector 72,4100,8537
+T009,L005,122018,Delhi NCR,3BHK Apartment,12000000,180000,1.5,02-04-2026,Home Loan,Godrej Air Sector 85,1800,6667
+T010,L002,560066,Bengaluru,2BHK Apartment,8500000,127500,1.5,30-03-2026,Home Loan,Prestige Lakeside Habitat,1200,7083
+T011,L021,600096,Chennai,Villa Plot,15000000,225000,1.5,08-04-2026,Self-Funded,Alliance Orchid Springs ECR,2400,6250
+T012,L009,560100,Bengaluru,3BHK Villa,14500000,217500,1.5,05-04-2026,Home Loan,Sobha Dream Acres,2100,6905
+T013,L024,400067,Mumbai,3BHK Apartment,12500000,187500,1.5,20-03-2026,Home Loan,Hiranandani Gardens Powai,1450,8621
+T014,L015,411014,Pune,3BHK Apartment,9800000,147000,1.5,12-03-2026,Home Loan,Amanora Park Town,1380,7101
+T015,L006,600097,Chennai,2BHK Apartment,6800000,102000,1.5,28-03-2026,Home Loan,Casagrand Arena OMR,1050,6476

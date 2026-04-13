@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX AI — Retrain Console</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="app-sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+      <header class="app-header" id="appHeader"></header>
+      <section class="app-page">
+        <h1 class="page-title">Feedback Loop & Retraining Console</h1>
+        <p class="page-subtitle">Ingest campaign performance feedback into models. Schedule and monitor retraining jobs on Vertex AI.</p>
+
+        <!-- Feedback Pipeline -->
+        <div class="card mb-2" style="background:var(--dark-bg);color:var(--text-white);border:1px solid var(--border-dark);">
+          <div style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem;">FEEDBACK LOOP ARCHITECTURE</div>
+          <div class="pipeline-visual" style="justify-content:center;">
+            <div class="pipeline-stage done" style="background:rgba(255,255,255,0.05);border-color:var(--border-dark);">
+              <span class="pipeline-icon">📣</span>
+              <span class="pipeline-label" style="color:var(--text-light);">Campaign Data</span>
+              <span class="pipeline-count" style="color:var(--text-muted);">Google Ads + DV360</span>
+            </div>
+            <span class="pipeline-arrow" style="color:var(--primary-light);">→</span>
+            <div class="pipeline-stage active" style="background:rgba(99,102,241,0.1);border-color:var(--primary);">
+              <span class="pipeline-icon">🔄</span>
+              <span class="pipeline-label" style="color:var(--text-light);">Performance ETL</span>
+              <span class="pipeline-count" style="color:var(--text-muted);">Dataflow</span>
+            </div>
+            <span class="pipeline-arrow" style="color:var(--primary-light);">→</span>
+            <div class="pipeline-stage" style="background:rgba(255,255,255,0.05);border-color:var(--border-dark);">
+              <span class="pipeline-icon">🗄️</span>
+              <span class="pipeline-label" style="color:var(--text-light);">Training Data</span>
+              <span class="pipeline-count" style="color:var(--text-muted);">BigQuery</span>
+            </div>
+            <span class="pipeline-arrow" style="color:var(--text-muted);">→</span>
+            <div class="pipeline-stage" style="background:rgba(255,255,255,0.05);border-color:var(--border-dark);">
+              <span class="pipeline-icon">🧠</span>
+              <span class="pipeline-label" style="color:var(--text-light);">Model Retrain</span>
+              <span class="pipeline-count" style="color:var(--text-muted);">Vertex AI</span>
+            </div>
+            <span class="pipeline-arrow" style="color:var(--text-muted);">→</span>
+            <div class="pipeline-stage" style="background:rgba(255,255,255,0.05);border-color:var(--border-dark);">
+              <span class="pipeline-icon">🚀</span>
+              <span class="pipeline-label" style="color:var(--text-light);">Re-deploy</span>
+              <span class="pipeline-count" style="color:var(--text-muted);">Endpoints</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retraining Controls -->
+        <div class="card-grid card-grid-2 mb-2">
+          <div class="card">
+            <div class="card-title mb-1">🔄 Retraining Schedule</div>
+            <div class="form-group">
+              <label class="form-label">Propensity Model (XGBoost)</label>
+              <select class="form-select" id="propRetrain" onchange="updateSchedule()">
+                <option value="monthly">Monthly (POC Phase)</option>
+                <option value="biweekly">Bi-Weekly</option>
+                <option value="weekly" selected>Weekly (Scale Phase)</option>
+                <option value="daily">Daily</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">pLTV Model (Crystal Value)</label>
+              <select class="form-select" id="pltvRetrain" onchange="updateSchedule()">
+                <option value="monthly" selected>Monthly</option>
+                <option value="biweekly">Bi-Weekly</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Segmentation (K-Means)</label>
+              <select class="form-select" id="segRetrain" onchange="updateSchedule()">
+                <option value="monthly" selected>Monthly</option>
+                <option value="biweekly">Bi-Weekly</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </div>
+            <button class="btn-next mt-1" style="width:100%;" onclick="triggerRetrain()">⚡ Trigger Manual Retrain Now</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title mb-1">📅 Upcoming Schedule</div>
+            <div id="scheduleDisplay">
+              <div style="padding:0.75rem;background:rgba(99,102,241,0.04);border-radius:var(--radius-sm);margin-bottom:0.5rem;border-left:3px solid var(--primary);">
+                <div class="flex-between">
+                  <strong style="font-size:0.85rem;">XGBoost Propensity v2.2</strong>
+                  <span class="badge badge-primary">Weekly</span>
+                </div>
+                <div class="text-xs text-muted" style="margin-top:0.25rem;">Next run: <strong>14-04-2026 03:00 IST</strong></div>
+              </div>
+              <div style="padding:0.75rem;background:rgba(16,185,129,0.04);border-radius:var(--radius-sm);margin-bottom:0.5rem;border-left:3px solid var(--green);">
+                <div class="flex-between">
+                  <strong style="font-size:0.85rem;">Crystal Value pLTV v1.4</strong>
+                  <span class="badge badge-green">Monthly</span>
+                </div>
+                <div class="text-xs text-muted" style="margin-top:0.25rem;">Next run: <strong>01-05-2026 03:00 IST</strong></div>
+              </div>
+              <div style="padding:0.75rem;background:rgba(245,158,11,0.04);border-radius:var(--radius-sm);border-left:3px solid var(--accent);">
+                <div class="flex-between">
+                  <strong style="font-size:0.85rem;">K-Means Segmentation v1.3</strong>
+                  <span class="badge badge-accent">Monthly</span>
+                </div>
+                <div class="text-xs text-muted" style="margin-top:0.25rem;">Next run: <strong>01-05-2026 04:00 IST</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Model Drift Monitoring -->
+        <div class="card mb-2">
+          <div class="card-header">
+            <span class="card-title">📊 Model Drift Monitoring</span>
+            <span class="badge badge-green">All Models Healthy</span>
+          </div>
+          <div class="chart-container" style="height:250px;">
+            <canvas id="driftChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Training History -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📋 Training History</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th>Job ID</th>
+                  <th>Model</th>
+                  <th>Date</th>
+                  <th>Duration</th>
+                  <th>Primary Metric</th>
+                  <th>Status</th>
+                  <th>Version</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono">vtx-prop-20260409</td>
+                  <td>XGBoost Propensity</td>
+                  <td>09-04-2026</td>
+                  <td>18 min</td>
+                  <td><strong style="color:var(--green);">AUC: 0.912</strong></td>
+                  <td><span class="badge badge-green">✓ Deployed</span></td>
+                  <td>v2.1</td>
+                </tr>
+                <tr>
+                  <td class="font-mono">vtx-pltv-20260401</td>
+                  <td>Crystal Value pLTV</td>
+                  <td>01-04-2026</td>
+                  <td>24 min</td>
+                  <td><strong style="color:var(--green);">R²: 0.847</strong></td>
+                  <td><span class="badge badge-green">✓ Deployed</span></td>
+                  <td>v1.4</td>
+                </tr>
+                <tr>
+                  <td class="font-mono">vtx-seg-20260401</td>
+                  <td>K-Means Segmentation</td>
+                  <td>01-04-2026</td>
+                  <td>8 min</td>
+                  <td><strong style="color:var(--green);">Silhouette: 0.72</strong></td>
+                  <td><span class="badge badge-green">✓ Deployed</span></td>
+                  <td>v1.3</td>
+                </tr>
+                <tr>
+                  <td class="font-mono">vtx-prop-20260402</td>
+                  <td>XGBoost Propensity</td>
+                  <td>02-04-2026</td>
+                  <td>17 min</td>
+                  <td><strong style="color:var(--primary);">AUC: 0.908</strong></td>
+                  <td><span class="badge badge-accent">Superseded</span></td>
+                  <td>v2.0</td>
+                </tr>
+                <tr>
+                  <td class="font-mono">vtx-pltv-20260301</td>
+                  <td>Crystal Value pLTV</td>
+                  <td>01-03-2026</td>
+                  <td>22 min</td>
+                  <td><strong style="color:var(--primary);">R²: 0.831</strong></td>
+                  <td><span class="badge badge-accent">Superseded</span></td>
+                  <td>v1.3</td>
+                </tr>
+                <tr>
+                  <td class="font-mono">vtx-prop-20260226</td>
+                  <td>XGBoost Propensity</td>
+                  <td>26-02-2026</td>
+                  <td>19 min</td>
+                  <td><strong>AUC: 0.895</strong></td>
+                  <td><span class="badge" style="background:rgba(148,163,184,0.1);color:var(--text-muted);">Archived</span></td>
+                  <td>v1.9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+  <div id="aiAdvisorRoot"></div>
+
+  <script src="../js/dataSimulator.js"></script>
+  <script src="../js/uiInteractions.js"></script>
+  <script src="../js/advisorAgent.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp('retrain-console');
+      const vc = getVertical();
+      document.querySelector('.page-title').textContent = 'Feedback Loop & Retraining Console';
+      renderDriftChart();
+    });
+
+    function renderDriftChart() {
+      const weeks = ['W1 Mar','W2 Mar','W3 Mar','W4 Mar','W1 Apr','W2 Apr'];
+      new Chart(document.getElementById('driftChart'), {
+        type: 'line',
+        data: {
+          labels: weeks,
+          datasets: [
+            { label: 'Propensity AUC', data: [0.895, 0.901, 0.905, 0.908, 0.910, 0.912], borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.1)', fill: false, tension: 0.4, pointRadius: 4 },
+            { label: 'pLTV R²', data: [0.831, 0.835, 0.838, 0.841, 0.845, 0.847], borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.1)', fill: false, tension: 0.4, pointRadius: 4 },
+            { label: 'Drift Threshold', data: [0.85, 0.85, 0.85, 0.85, 0.85, 0.85], borderColor: '#ef4444', borderDash: [5,5], fill: false, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: {
+            y: { min: 0.8, max: 0.95, title: { display: true, text: 'Model Performance' } }
+          }
+        }
+      });
+    }
+
+    function triggerRetrain() {
+      showToast('Manual retrain triggered — XGBoost Propensity v2.2 queued on Vertex AI', 'success');
+      // Add new entry to history
+      const tbody = document.querySelector('#historyTable tbody');
+      const newRow = document.createElement('tr');
+      newRow.style.background = 'rgba(99,102,241,0.04)';
+      newRow.innerHTML = `
+        <td class="font-mono">vtx-prop-${Date.now().toString(36)}</td>
+        <td>XGBoost Propensity</td>
+        <td>09-04-2026</td>
+        <td><span class="typing-dots" style="display:inline-flex;gap:3px;"><span></span><span></span><span></span></span></td>
+        <td>—</td>
+        <td><span class="badge badge-primary">Training...</span></td>
+        <td>v2.2</td>
+      `;
+      tbody.insertBefore(newRow, tbody.firstChild);
+
+      // Simulate completion
+      setTimeout(() => {
+        newRow.innerHTML = `
+          <td class="font-mono">vtx-prop-${Date.now().toString(36)}</td>
+          <td>XGBoost Propensity</td>
+          <td>09-04-2026</td>
+          <td>16 min</td>
+          <td><strong style="color:var(--green);">AUC: 0.915</strong></td>
+          <td><span class="badge badge-green">✓ Deployed</span></td>
+          <td>v2.2</td>
+        `;
+        newRow.style.background = 'rgba(16,185,129,0.04)';
+        showToast('Retrain complete! XGBoost v2.2 deployed — AUC improved to 0.915', 'success');
+      }, 5000);
+    }
+
+    function updateSchedule() {
+      showToast('Retraining schedule updated', 'success');
+    }
+  </script>
+</body>
+</html>

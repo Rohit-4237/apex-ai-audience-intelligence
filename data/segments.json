@@ -1,0 +1,148 @@
+{
+  "segments": [
+    {
+      "segment_id": "SEG-001",
+      "name": "High-Intent Premium",
+      "description": "Affluent buyers actively searching luxury properties (₹1.5Cr+) with high engagement signals — multiple property views, brochure downloads, site visit requests, and EMI calculations.",
+      "size": 4850,
+      "pct_of_total": 18.5,
+      "avg_propensity_score": 88,
+      "avg_pltv_inr": 2150000,
+      "median_income_bracket": "1Cr-2Cr",
+      "top_property_types": ["Luxury Apartment", "Premium Villa", "Penthouse"],
+      "top_pincodes": [
+        {"pincode": "400001", "city": "Mumbai South", "count": 1250},
+        {"pincode": "110001", "city": "Delhi Central", "count": 980},
+        {"pincode": "560001", "city": "Bengaluru Central", "count": 720}
+      ],
+      "top_channels": ["Direct", "Google Ads", "Referral"],
+      "avg_session_duration_min": 12.5,
+      "avg_page_views": 52,
+      "conversion_rate_pct": 8.2,
+      "recommended_bid_multiplier": 2.5,
+      "recommended_daily_budget_inr": 85000,
+      "color": "#10b981"
+    },
+    {
+      "segment_id": "SEG-002",
+      "name": "Mid-Intent Value",
+      "description": "Active property seekers in the ₹50L-1.5Cr range showing consistent but moderate engagement — regular searches, property comparisons, price-range filtering.",
+      "size": 8920,
+      "pct_of_total": 34.0,
+      "avg_propensity_score": 62,
+      "avg_pltv_inr": 620000,
+      "median_income_bracket": "25L-50L",
+      "top_property_types": ["2BHK Apartment", "3BHK Apartment"],
+      "top_pincodes": [
+        {"pincode": "560034", "city": "Bengaluru East", "count": 2100},
+        {"pincode": "400072", "city": "Mumbai Suburbs", "count": 1850},
+        {"pincode": "110092", "city": "Delhi East", "count": 1420}
+      ],
+      "top_channels": ["Organic Search", "Google Ads"],
+      "avg_session_duration_min": 6.8,
+      "avg_page_views": 24,
+      "conversion_rate_pct": 3.5,
+      "recommended_bid_multiplier": 1.5,
+      "recommended_daily_budget_inr": 55000,
+      "color": "#6366f1"
+    },
+    {
+      "segment_id": "SEG-003",
+      "name": "Aspiring Buyers — Tier 2 Cities",
+      "description": "Early-stage browsers from Tier 2 cities exploring affordable options (under ₹50L). Lower engagement frequency but growing intent signals over time.",
+      "size": 7230,
+      "pct_of_total": 27.6,
+      "avg_propensity_score": 35,
+      "avg_pltv_inr": 280000,
+      "median_income_bracket": "10L-25L",
+      "top_property_types": ["1BHK Apartment", "2BHK Apartment", "Plot"],
+      "top_pincodes": [
+        {"pincode": "226001", "city": "Lucknow", "count": 1800},
+        {"pincode": "380001", "city": "Ahmedabad", "count": 1500},
+        {"pincode": "700001", "city": "Kolkata", "count": 1200}
+      ],
+      "top_channels": ["Google Ads", "Social Media"],
+      "avg_session_duration_min": 3.2,
+      "avg_page_views": 11,
+      "conversion_rate_pct": 1.2,
+      "recommended_bid_multiplier": 0.8,
+      "recommended_daily_budget_inr": 25000,
+      "color": "#f59e0b"
+    },
+    {
+      "segment_id": "SEG-004",
+      "name": "Investor Class",
+      "description": "Repeat property investors with portfolio mindset. High transaction history, focused on ROI and rental yield analysis. Often exploring multiple cities simultaneously.",
+      "size": 3200,
+      "pct_of_total": 12.2,
+      "avg_propensity_score": 75,
+      "avg_pltv_inr": 3400000,
+      "median_income_bracket": "2Cr+",
+      "top_property_types": ["Commercial Space", "Plot", "Premium Villa"],
+      "top_pincodes": [
+        {"pincode": "400001", "city": "Mumbai South", "count": 850},
+        {"pincode": "560001", "city": "Bengaluru Central", "count": 680},
+        {"pincode": "122001", "city": "Gurgaon", "count": 520}
+      ],
+      "top_channels": ["Direct", "Referral"],
+      "avg_session_duration_min": 8.5,
+      "avg_page_views": 35,
+      "conversion_rate_pct": 5.8,
+      "recommended_bid_multiplier": 2.0,
+      "recommended_daily_budget_inr": 65000,
+      "color": "#06b6d4"
+    },
+    {
+      "segment_id": "SEG-005",
+      "name": "NRI Luxury Seekers",
+      "description": "Non-resident Indians browsing premium properties for investment or family relocation. Distinctive time-zone browsing patterns, high-value property interest, virtual tour engagement.",
+      "size": 2020,
+      "pct_of_total": 7.7,
+      "avg_propensity_score": 70,
+      "avg_pltv_inr": 2800000,
+      "median_income_bracket": "2Cr+",
+      "top_property_types": ["Luxury Apartment", "Premium Villa"],
+      "top_pincodes": [
+        {"pincode": "400001", "city": "Mumbai South", "count": 620},
+        {"pincode": "560001", "city": "Bengaluru Central", "count": 480},
+        {"pincode": "110001", "city": "Delhi Central", "count": 380}
+      ],
+      "top_channels": ["Google Ads", "Direct"],
+      "avg_session_duration_min": 15.2,
+      "avg_page_views": 42,
+      "conversion_rate_pct": 4.5,
+      "recommended_bid_multiplier": 2.2,
+      "recommended_daily_budget_inr": 72000,
+      "color": "#ef4444"
+    }
+  ],
+  "performance_scenario": {
+    "monthly_spend_inr": 32000000,
+    "monthly_spend_label": "₹3.2 Cr",
+    "before": {
+      "cpl_inr": 2800,
+      "conversion_rate_pct": 2.1,
+      "qualified_leads": 11428,
+      "total_leads": 54419,
+      "wasted_spend_pct": 42,
+      "wasted_spend_inr": 13440000
+    },
+    "after": {
+      "cpl_inr": 1680,
+      "conversion_rate_pct": 3.4,
+      "qualified_leads": 19047,
+      "total_leads": 56018,
+      "wasted_spend_pct": 15,
+      "wasted_spend_inr": 4800000
+    },
+    "savings": {
+      "cpl_reduction_pct": 40,
+      "conversion_uplift_pct": 62,
+      "monthly_savings_inr": 12800000,
+      "monthly_savings_label": "₹1.28 Cr",
+      "annual_savings_inr": 153600000,
+      "annual_savings_label": "₹15.36 Cr",
+      "precision_uplift_pct": 30
+    }
+  }
+}

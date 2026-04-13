@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX AI — Model Training & Validation</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="app-sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+      <header class="app-header" id="appHeader"></header>
+      <section class="app-page">
+        <h1 class="page-title">Model Training & Validation</h1>
+        <p class="page-subtitle">Vertex AI training jobs for propensity scoring (XGBoost), predicted lifetime value (Crystal Value), and audience segmentation (K-Means).</p>
+
+        <!-- Training Job Cards -->
+        <div class="card-grid card-grid-3 mb-2">
+          <!-- XGBoost Propensity -->
+          <div class="job-card complete">
+            <div class="flex-between mb-1">
+              <span class="job-status complete"><span class="pulse-dot"></span> Complete</span>
+              <span class="badge badge-green">v2.1</span>
+            </div>
+            <h3 style="font-weight:700;margin-bottom:0.25rem;">🧠 XGBoost Propensity</h3>
+            <p class="text-xs text-muted">Binary classifier — lead conversion probability</p>
+            <div style="margin-top:1rem;">
+              <div class="progress-bar"><div class="progress-fill green" style="width:100%;"></div></div>
+              <div class="text-xs text-muted" style="margin-top:0.25rem;">Training complete — 18 min</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:1rem;">
+              <div><div class="text-xs text-muted">AUC-ROC</div><div style="font-weight:800;color:var(--green);">0.912</div></div>
+              <div><div class="text-xs text-muted">Precision</div><div style="font-weight:800;">87%</div></div>
+              <div><div class="text-xs text-muted">Recall</div><div style="font-weight:800;">83%</div></div>
+              <div><div class="text-xs text-muted">F1 Score</div><div style="font-weight:800;">0.85</div></div>
+            </div>
+            <div class="text-xs text-muted" style="margin-top:0.75rem;">42 features · 1,85,000 samples</div>
+          </div>
+
+          <!-- Crystal Value pLTV -->
+          <div class="job-card complete">
+            <div class="flex-between mb-1">
+              <span class="job-status complete"><span class="pulse-dot"></span> Complete</span>
+              <span class="badge badge-primary">Crystal Value</span>
+            </div>
+            <h3 style="font-weight:700;margin-bottom:0.25rem;">💎 pLTV Regressor</h3>
+            <p class="text-xs text-muted">Gradient Boosted Regressor — predicted lifetime value</p>
+            <div style="margin-top:1rem;">
+              <div class="progress-bar"><div class="progress-fill green" style="width:100%;"></div></div>
+              <div class="text-xs text-muted" style="margin-top:0.25rem;">Training complete — 24 min</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:1rem;">
+              <div><div class="text-xs text-muted">R² Score</div><div style="font-weight:800;color:var(--green);">0.847</div></div>
+              <div><div class="text-xs text-muted">MAPE</div><div style="font-weight:800;">12.3%</div></div>
+              <div><div class="text-xs text-muted">RMSE</div><div style="font-weight:800;">₹2.45L</div></div>
+              <div><div class="text-xs text-muted">MAE</div><div style="font-weight:800;">₹1.82L</div></div>
+            </div>
+            <div class="text-xs text-muted" style="margin-top:0.75rem;">38 features · 42,000 samples</div>
+          </div>
+
+          <!-- K-Means Segmentation -->
+          <div class="job-card complete">
+            <div class="flex-between mb-1">
+              <span class="job-status complete"><span class="pulse-dot"></span> Complete</span>
+              <span class="badge badge-accent">K=5</span>
+            </div>
+            <h3 style="font-weight:700;margin-bottom:0.25rem;">📊 K-Means Segmentation</h3>
+            <p class="text-xs text-muted">Unsupervised clustering — audience segments</p>
+            <div style="margin-top:1rem;">
+              <div class="progress-bar"><div class="progress-fill green" style="width:100%;"></div></div>
+              <div class="text-xs text-muted" style="margin-top:0.25rem;">Training complete — 8 min</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:1rem;">
+              <div><div class="text-xs text-muted">Silhouette</div><div style="font-weight:800;color:var(--green);">0.72</div></div>
+              <div><div class="text-xs text-muted">Clusters</div><div style="font-weight:800;">5</div></div>
+              <div><div class="text-xs text-muted">Inertia</div><div style="font-weight:800;">15,420</div></div>
+              <div><div class="text-xs text-muted">Samples</div><div style="font-weight:800;">26,220</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature Importance Chart -->
+        <div class="card mb-2">
+          <div class="card-header">
+            <span class="card-title">📈 Top 10 Feature Importance — XGBoost Propensity</span>
+          </div>
+          <div class="chart-container" style="height:300px;">
+            <canvas id="featureChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Crystal Value Integration -->
+        <div class="card mb-2">
+          <div class="card-header">
+            <span class="card-title">💎 Crystal Value — pLTV Pipeline Integration</span>
+          </div>
+
+          <div class="card-grid card-grid-3" style="margin-top:1rem;">
+            <div class="stat-card"><div class="stat-label">pLTV Formula</div><div id="pltvFormulaValue" style="font-weight:700;font-size:0.85rem;margin-top:0.25rem;">property_value × commission_rate × repeat_probability</div></div>
+            <div class="stat-card"><div class="stat-label" id="pltvCommissionLabel">Avg Commission Rate</div><div class="stat-value primary" id="pltvCommissionValue">1.75%</div></div>
+            <div class="stat-card"><div class="stat-label" id="pltvRepeatLabel">Avg Repeat Probability</div><div class="stat-value green" id="pltvRepeatValue">0.23</div></div>
+          </div>
+
+          <div class="code-block" style="margin-top:1rem;" id="pltvCodeBlock">
+<span class="comment"># Crystal Value pLTV Pipeline — Vertex AI Training</span>
+
+<span class="keyword">from</span> crystalvalue <span class="keyword">import</span> run_pipeline
+<span class="keyword">from</span> google.cloud <span class="keyword">import</span> aiplatform
+
+<span class="comment"># Initialize Vertex AI</span>
+aiplatform.init(
+    project=<span class="string">"{{GCP_PROJECT_ID}}"</span>,
+    location=<span class="string">"asia-south1"</span>,  <span class="comment"># Mumbai region</span>
+    staging_bucket=<span class="string">"gs://{{BUCKET}}/staging"</span>
+)
+
+<span class="comment" id="pltvCodeComment"># pLTV = property_value × commission_rate × repeat_prob</span>
+<span class="keyword">def</span> calculate_pltv(<span id="pltvCodeArgs">property_value, commission_rate, repeat_prob</span>):
+    <span class="keyword">return</span> <span id="pltvCodeBody">property_value * commission_rate * repeat_prob</span>
+
+<span class="comment"># Run Crystal Value pipeline</span>
+run_pipeline(
+    bigquery_dataset=<span class="string">"apex_ai.transactions"</span>,
+    customer_id_column=<span class="string">"customer_id"</span>,
+    transaction_value_column=<span class="string" id="pltvTxnColumn">"commission_inr"</span>,
+    transaction_date_column=<span class="string">"transaction_date"</span>,
+    model_type=<span class="string">"gradient_boosted_regressor"</span>,
+    output_table=<span class="string">"apex_ai.models.pltv_predictions"</span>
+)
+          </div>
+        </div>
+
+        <!-- Vertex AI Job Config -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">☁️ Vertex AI Job Configuration</span>
+            <button class="badge badge-primary" onclick="toggleElement('yamlBlock')" style="cursor:pointer;">Toggle YAML</button>
+          </div>
+          <div class="code-block" id="yamlBlock">
+<span class="comment"># Vertex AI Custom Training Job — XGBoost Propensity</span>
+apiVersion: aiplatform.googleapis.com/v1
+kind: CustomJob
+metadata:
+  displayName: <span class="string">"apex-propensity-xgboost-v2.1"</span>
+spec:
+  workerPoolSpecs:
+    - machineSpec:
+        machineType: <span class="string">"n1-highmem-8"</span>
+        acceleratorType: <span class="string">"NVIDIA_TESLA_T4"</span>
+        acceleratorCount: <span class="number">1</span>
+      replicaCount: <span class="number">1</span>
+      pythonPackageSpec:
+        executorImageUri: <span class="string">"gcr.io/cloud-aiplatform/training/xgboost-cpu.1-1:latest"</span>
+        packageUris:
+          - <span class="string">"gs://{{BUCKET}}/packages/apex-propensity-0.2.1.tar.gz"</span>
+        pythonModule: <span class="string">"trainer.task"</span>
+        args:
+          - <span class="string">"--n_estimators=500"</span>
+          - <span class="string">"--max_depth=8"</span>
+          - <span class="string">"--learning_rate=0.05"</span>
+          - <span class="string">"--subsample=0.8"</span>
+          - <span class="string">"--colsample_bytree=0.8"</span>
+          - <span class="string">"--eval_metric=auc"</span>
+          - <span class="string">"--early_stopping_rounds=50"</span>
+  baseOutputDirectory:
+    outputUriPrefix: <span class="string">"gs://{{BUCKET}}/models/propensity/"</span>
+          </div>
+        </div>
+      </section>
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+  <div id="aiAdvisorRoot"></div>
+
+  <script src="../js/dataSimulator.js"></script>
+  <script src="../js/uiInteractions.js"></script>
+  <script src="../js/advisorAgent.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp('model-training');
+      const vc = getVertical();
+      document.querySelector('.page-title').textContent = 'Model Training & Validation';
+
+      // pLTV stat cards — fully vertical-aware
+      const pltvFormula = document.getElementById('pltvFormulaValue');
+      if (pltvFormula) pltvFormula.textContent = vc.pltv_formula;
+
+      const clLabel = document.getElementById('pltvCommissionLabel');
+      if (clLabel) clLabel.textContent = vc.pltv_commission_label;
+      const clValue = document.getElementById('pltvCommissionValue');
+      if (clValue) clValue.textContent = vc.pltv_commission_value;
+
+      const rpLabel = document.getElementById('pltvRepeatLabel');
+      if (rpLabel) rpLabel.textContent = vc.pltv_repeat_label;
+      const rpValue = document.getElementById('pltvRepeatValue');
+      if (rpValue) rpValue.textContent = vc.pltv_repeat_value;
+
+      // Update pLTV code block to match vertical
+      const v = sessionStorage.getItem('apex_vertical') || 'realestate';
+      const codeComment = document.getElementById('pltvCodeComment');
+      const codeArgs    = document.getElementById('pltvCodeArgs');
+      const codeBody    = document.getElementById('pltvCodeBody');
+      const txnCol      = document.getElementById('pltvTxnColumn');
+      if (v === 'realestate') {
+        if (codeComment) codeComment.textContent = '# pLTV = property_value × commission_rate × repeat_prob';
+        if (codeArgs)    codeArgs.textContent    = 'property_value, commission_rate, repeat_prob';
+        if (codeBody)    codeBody.textContent    = 'property_value * commission_rate * repeat_prob';
+        if (txnCol)      txnCol.textContent      = '"commission_inr"';
+      } else if (v === 'fashion') {
+        if (codeComment) codeComment.textContent = '# pLTV = aov × margin_rate × repeat_purchase_prob';
+        if (codeArgs)    codeArgs.textContent    = 'aov, margin_rate, repeat_purchase_prob';
+        if (codeBody)    codeBody.textContent    = 'aov * margin_rate * repeat_purchase_prob';
+        if (txnCol)      txnCol.textContent      = '"order_value_inr"';
+      } else if (v === 'electronics') {
+        if (codeComment) codeComment.textContent = '# pLTV = product_value × margin_rate × repeat_purchase_prob';
+        if (codeArgs)    codeArgs.textContent    = 'product_value, margin_rate, repeat_purchase_prob';
+        if (codeBody)    codeBody.textContent    = 'product_value * margin_rate * repeat_purchase_prob';
+        if (txnCol)      txnCol.textContent      = '"product_revenue_inr"';
+      }
+
+      renderFeatureChart();
+    });
+
+    function renderFeatureChart() {
+      const ctx = document.getElementById('featureChart');
+      if (!ctx) return;
+      const features = MODEL_METRICS.propensity.top_features;
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: features.map(f => f.name.replace(/_/g, ' ')),
+          datasets: [{
+            label: 'Feature Importance',
+            data: features.map(f => (f.importance * 100).toFixed(1)),
+            backgroundColor: features.map((_, i) => i < 3 ? '#10b981' : i < 6 ? '#6366f1' : '#06b6d4'),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { title: { display: true, text: 'Importance (%)' }, grid: { color: '#e2e8f0' } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

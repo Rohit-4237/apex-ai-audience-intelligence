@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX AI — Segmentation & Insights</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="app-sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+      <header class="app-header" id="appHeader"></header>
+      <section class="app-page">
+        <h1 class="page-title">Audience Segmentation & Geo-Insights</h1>
+        <p class="page-subtitle">K-Means clustered segments with pincode-level heatmap. Filter by propensity threshold, pLTV tier, and geography.</p>
+
+        <!-- Filters -->
+        <div class="card mb-2">
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;">
+            <div class="form-group" style="flex:1;min-width:180px;margin-bottom:0;">
+              <label class="form-label">Propensity Threshold</label>
+              <input type="range" id="propFilter" min="0" max="100" value="0" class="form-input" style="padding:0.3rem;" oninput="document.getElementById('propVal').textContent=this.value">
+              <span class="text-xs text-muted">Min: <strong id="propVal">0</strong>/100</span>
+            </div>
+            <div class="form-group" style="flex:1;min-width:180px;margin-bottom:0;">
+              <label class="form-label">pLTV Tier</label>
+              <select class="form-select" id="pltvFilter">
+                <option value="all">All Tiers</option>
+                <option value="high">High (>₹15L)</option>
+                <option value="mid">Mid (₹5L-15L)</option>
+                <option value="low">Low (<₹5L)</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1;min-width:180px;margin-bottom:0;">
+              <label class="form-label">City</label>
+              <select class="form-select" id="cityFilter">
+                <option value="all">All Cities</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi / NCR</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Pune">Pune</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Hyderabad">Hyderabad</option>
+              </select>
+            </div>
+            <button class="btn-next" onclick="applyFilters()" style="height:40px;padding:0 1.5rem;font-size:0.85rem;">Apply Filters</button>
+          </div>
+        </div>
+
+        <!-- Segment Cards -->
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">📊 Audience Segments (K=5)</h3>
+        <div class="card-grid card-grid-3 mb-2" id="segmentCards"></div>
+
+        <!-- Segment Distribution Chart -->
+        <div class="card-grid card-grid-2 mb-2">
+          <div class="card">
+            <div class="card-title mb-1">Segment Size Distribution</div>
+            <div class="chart-container" style="height:280px;">
+              <canvas id="segPieChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title mb-1">Avg pLTV by Segment (₹ Lakhs)</div>
+            <div class="chart-container" style="height:280px;">
+              <canvas id="pltvBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pincode Heatmap -->
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">📍 Geo-Intelligence — Pincode Heatmap</h3>
+        <div class="card-grid card-grid-2 mb-2">
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div id="geoMap" class="map-container" style="height:450px;border:none;border-radius:var(--radius-md);"></div>
+          </div>
+          <div class="card">
+            <div class="card-title mb-1">🎯 Targeted Pincodes</div>
+            <div id="targetPincodeList">
+              <p class="text-muted text-sm">Click markers on the map to add pincodes to your target list.</p>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border-light);margin:1rem 0;">
+            <div class="card-title mb-1">🏘️ Top Micro-Markets</div>
+            <div class="micro-market premium" style="border-color:#10b981;">
+              <h5>Mumbai South — 400001</h5>
+              <p style="font-size:0.8rem;color:var(--text-body);">Worli, Lower Parel, Prabhadevi — Premium sea-view corridor</p>
+              <div style="display:flex;gap:1.5rem;margin-top:0.5rem;font-size:0.75rem;">
+                <span>Leads: <strong>1,250</strong></span>
+                <span>Avg Propensity: <strong>82</strong></span>
+                <span>pLTV: <strong>₹18.5L</strong></span>
+              </div>
+            </div>
+            <div class="micro-market premium" style="border-color:#10b981;">
+              <h5>Delhi Central — 110001</h5>
+              <p style="font-size:0.8rem;color:var(--text-body);">Connaught Place, Lutyens — Ultra-premium heritage zone</p>
+              <div style="display:flex;gap:1.5rem;margin-top:0.5rem;font-size:0.75rem;">
+                <span>Leads: <strong>980</strong></span>
+                <span>Avg Propensity: <strong>80</strong></span>
+                <span>pLTV: <strong>₹16.5L</strong></span>
+              </div>
+            </div>
+            <div class="micro-market premium" style="border-color:#6366f1;">
+              <h5>Bengaluru Central — 560001</h5>
+              <p style="font-size:0.8rem;color:var(--text-body);">MG Road, Indiranagar — IT corridor premium</p>
+              <div style="display:flex;gap:1.5rem;margin-top:0.5rem;font-size:0.75rem;">
+                <span>Leads: <strong>720</strong></span>
+                <span>Avg Propensity: <strong>76</strong></span>
+                <span>pLTV: <strong>₹12.0L</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">👤 Lead Explorer</span>
+            <span class="badge badge-primary" id="leadCount">Showing 20 leads</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="leadsTable">
+              <thead>
+                <tr>
+                  <th class="sortable" onclick="sortTable('leadsTable',0)">ID</th>
+                  <th class="sortable" onclick="sortTable('leadsTable',1)">Name</th>
+                  <th>City</th>
+                  <th>Pincode</th>
+                  <th class="sortable" onclick="sortTable('leadsTable',4,'number')">Propensity</th>
+                  <th class="sortable" onclick="sortTable('leadsTable',5,'number')">pLTV</th>
+                  <th>Segment</th>
+                </tr>
+              </thead>
+              <tbody id="leadsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+  <div id="aiAdvisorRoot"></div>
+
+  <script src="../js/dataSimulator.js"></script>
+  <script src="../js/uiInteractions.js"></script>
+  <script src="../js/advisorAgent.js"></script>
+  <script src="../js/mapHeatmap.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp('segmentation');
+      loadTargetedPincodes();
+      // Apply vertical-aware page title
+      const vc = getVertical();
+      document.querySelector('.page-title').textContent = 'Audience Segmentation & Geo-Insights';
+      renderSegmentCards();
+      renderLeadsTable(LEADS);
+      renderCharts();
+      setTimeout(() => initMap('geoMap'), 300);
+    });
+
+    function renderSegmentCards() {
+      const container = document.getElementById('segmentCards');
+      container.innerHTML = SEGMENTS.map(seg => `
+        <div class="card segment-card" style="border-left:4px solid ${seg.color};">
+          <div class="flex-between">
+            <h3 style="font-weight:700;font-size:0.95rem;">${vtSegment(seg.name)}</h3>
+            <span class="badge" style="background:${seg.color}20;color:${seg.color};">${seg.pct}%</span>
+          </div>
+          <div class="segment-size-bar"><div class="segment-size-fill" style="width:${seg.pct*2.5}%;background:${seg.color};"></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.75rem;">
+            <div><div class="text-xs text-muted">Size</div><div style="font-weight:700;">${formatNumber(seg.size)}</div></div>
+            <div><div class="text-xs text-muted">Avg Propensity</div><div style="font-weight:700;">${seg.avgPropensity}/100</div></div>
+            <div><div class="text-xs text-muted">Avg pLTV</div><div style="font-weight:700;">${formatINR(getScaledPltv(seg.avgPltv))}</div></div>
+            <div><div class="text-xs text-muted">Conv Rate</div><div style="font-weight:700;">${seg.convRate}%</div></div>
+          </div>
+          <div style="margin-top:0.75rem;">
+            <span class="badge badge-primary" style="margin-right:0.25rem;">Bid: ${seg.bidMultiplier}x</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLeadsTable(leads) {
+      const body = document.getElementById('leadsBody');
+      document.getElementById('leadCount').textContent = `Showing ${leads.length} leads`;
+      body.innerHTML = leads.map(l => `
+        <tr>
+          <td class="font-mono">${l.id}</td>
+          <td>${maskName(l.name)}</td>
+          <td>${l.city}</td>
+          <td>${l.pincode}</td>
+          <td><div style="display:flex;align-items:center;gap:0.5rem;"><span class="score-badge ${getScoreClass(l.propensity)}">${l.propensity}</span></div></td>
+          <td>${formatINR(getScaledPltv(l.pltv))}</td>
+          <td><span class="badge" style="background:${getSegmentColor(l.segment)}20;color:${getSegmentColor(l.segment)};">${vtSegment(l.segment)}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function applyFilters() {
+      const propMin = parseInt(document.getElementById('propFilter').value);
+      const pltvTier = document.getElementById('pltvFilter').value;
+      const city = document.getElementById('cityFilter').value;
+
+      let filtered = LEADS.filter(l => l.propensity >= propMin);
+      if (pltvTier === 'high') filtered = filtered.filter(l => l.pltv >= 1500000);
+      else if (pltvTier === 'mid') filtered = filtered.filter(l => l.pltv >= 500000 && l.pltv < 1500000);
+      else if (pltvTier === 'low') filtered = filtered.filter(l => l.pltv < 500000);
+      if (city !== 'all') filtered = filtered.filter(l => l.city.includes(city));
+
+      renderLeadsTable(filtered);
+      showToast(`Filtered: ${filtered.length} leads match criteria`, 'success');
+    }
+
+    function renderCharts() {
+      // Segment Pie
+      new Chart(document.getElementById('segPieChart'), {
+        type: 'doughnut',
+        data: {
+          labels: SEGMENTS.map(s => vtSegment(s.name)),
+          datasets: [{ data: SEGMENTS.map(s => s.size), backgroundColor: SEGMENTS.map(s => s.color), borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+      });
+
+      // pLTV Bar
+      new Chart(document.getElementById('pltvBarChart'), {
+        type: 'bar',
+        data: {
+          labels: SEGMENTS.map(s => vtSegment(s.name).split(' ').slice(0,3).join(' ')),
+          datasets: [{ label: 'Avg pLTV (₹L)', data: SEGMENTS.map(s => (getScaledPltv(s.avgPltv)/100000).toFixed(1)), backgroundColor: SEGMENTS.map(s => s.color), borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: '₹ Lakhs' } } } }
+      });
+    }
+  </script>
+</body>
+</html>

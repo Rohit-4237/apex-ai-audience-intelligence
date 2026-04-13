@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX AI — Audience Intelligence Platform</title>
+  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/app.css?v=2">
+  <style>
+    .login-input option {
+      background: #1a1a2e;
+      color: #f1f5f9;
+    }
+  </style>
+</head>
+<body class="app-body">
+  <div class="login-page">
+    <div class="login-card">
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:2rem;">
+        <div style="width:44px;height:44px;border-radius:12px;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;color:white;">A</div>
+        <div>
+          <div style="font-size:1.5rem;font-weight:800;color:var(--text-white);">APEX <span style="color:var(--primary-light);">AI</span></div>
+          <div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;">Audience Intelligence Platform</div>
+        </div>
+      </div>
+
+      <h1 style="font-size:1.4rem;margin-bottom:0.5rem;">Welcome Back</h1>
+      <p>Sign in to access your AI-powered audience intelligence dashboard.</p>
+
+      <div style="margin-bottom:1.25rem;">
+        <label style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:0.4rem;">Email</label>
+        <input class="login-input" type="email" placeholder="admin@pwc-gtech.com" value="admin@pwc-gtech.com">
+      </div>
+      <div style="margin-bottom:1.25rem;">
+        <label style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:0.4rem;">Password</label>
+        <input class="login-input" type="password" placeholder="••••••••" value="demo1234">
+      </div>
+
+      <div style="margin-bottom:1.25rem;">
+        <label style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:0.4rem;">Select Account</label>
+        <select class="login-input" id="clientSelect" style="cursor:pointer;">
+          <option value="fashion" data-vertical="fashion">Aurelia Fashion House — Premium Apparel & Lifestyle</option>
+          <option value="electronics" data-vertical="electronics">NovaTech Digital — Consumer Electronics & Smart Devices</option>
+          <option value="realestate" data-vertical="realestate">UrbanNest Realty — Residential Real Estate</option>
+        </select>
+      </div>
+
+      <button class="login-btn" onclick="handleLogin()">Sign In</button>
+
+      <div class="login-divider">or continue with</div>
+
+      <button class="sso-btn" onclick="handleLogin()">
+        🔒 Enterprise SSO (SAML/Okta)
+      </button>
+
+      <div style="margin-top:1.5rem;text-align:center;font-size:0.75rem;color:var(--text-muted);">
+        Powered by Google Marketing Platform &bull; Vertex AI &bull; BigQuery
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dataSimulator.js"></script>
+  <script src="js/uiInteractions.js"></script>
+  <script>
+    function handleLogin() {
+      const sel = document.getElementById('clientSelect');
+      const client = sel.options[sel.selectedIndex].text;
+      const vertical = sel.value; // 'fashion', 'electronics', or 'realestate'
+      // Full session reset — ensures OAuth and connection state are always clean on login
+      sessionStorage.clear();
+      sessionStorage.setItem('apex_client', client);
+      sessionStorage.setItem('apex_vertical', vertical);
+      sessionStorage.setItem('apex_spend_cr', '0');
+      sessionStorage.setItem('apex_spend', '₹0 Cr/month');
+      sessionStorage.setItem('apex_visited', JSON.stringify(['login']));
+      window.location.href = 'pages/data-connect.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX AI — Data Connections</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="app-sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+      <header class="app-header" id="appHeader"></header>
+      <section class="app-page">
+        <h1 class="page-title">Data Connections Setup</h1>
+        <p class="page-subtitle">Connect your CRM, analytics, and advertising data sources. All data flows through Cloud Data Fusion into BigQuery for unified processing.</p>
+
+        <!-- Architecture Banner -->
+        <div class="arch-banner mb-2">
+          <div class="arch-banner-label">Live Data Architecture</div>
+          <div class="arch-pipeline">
+
+            <!-- CRM -->
+            <div class="arch-node" id="archNodeCRM" onclick="scrollToSection('sectionCRM')" title="CRM Data Sources">
+              <div class="arch-node-ring">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="9" cy="7" r="3.2" fill="#00A1E0"/>
+                  <path d="M2.5 20c0-3.59 2.91-6.5 6.5-6.5s6.5 2.91 6.5 6.5" stroke="#00A1E0" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="17.5" cy="9" r="2.5" fill="#00A1E0" opacity="0.55"/>
+                  <path d="M14.5 19.5c.2-2.4 1.6-4.3 3.2-5.2" stroke="#00A1E0" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+                </svg>
+                <div class="arch-node-dot"></div>
+              </div>
+              <span class="arch-node-label">CRM</span>
+            </div>
+
+            <div class="arch-connector" id="archConn1">
+              <div class="arch-connector-track"><div class="arch-connector-flow"></div></div>
+            </div>
+
+            <!-- Google Analytics -->
+            <div class="arch-node" id="archNodeGA4" onclick="scrollToSection('sectionGMP')" title="Google Analytics 4 / GA360">
+              <div class="arch-node-ring">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <rect x="1" y="13" width="5" height="8" rx="1.5" fill="#F9AB00"/>
+                  <rect x="8.5" y="7" width="5" height="14" rx="1.5" fill="#E37400"/>
+                  <rect x="16" y="3" width="5" height="18" rx="1.5" fill="#E37400"/>
+                </svg>
+                <div class="arch-node-dot"></div>
+              </div>
+              <span class="arch-node-label">Google Analytics</span>
+            </div>
+
+            <div class="arch-connector" id="archConn2">
+              <div class="arch-connector-track"><div class="arch-connector-flow"></div></div>
+            </div>
+
+            <!-- GMP Platforms -->
+            <div class="arch-node" id="archNodePlatforms" onclick="scrollToSection('sectionGMP')" title="GMP Ad Platforms — Ads, DV360, CM360, SA360">
+              <div class="arch-node-ring">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <rect x="1"  y="1"  width="9" height="9" rx="2" fill="#4285F4"/>
+                  <rect x="12" y="1"  width="9" height="9" rx="2" fill="#EA4335"/>
+                  <rect x="1"  y="12" width="9" height="9" rx="2" fill="#34A853"/>
+                  <rect x="12" y="12" width="9" height="9" rx="2" fill="#FBBC04"/>
+                </svg>
+                <div class="arch-node-dot"></div>
+              </div>
+              <span class="arch-node-label">GMP Platforms</span>
+            </div>
+
+            <div class="arch-connector" id="archConn3">
+              <div class="arch-connector-track"><div class="arch-connector-flow"></div></div>
+            </div>
+
+            <!-- Cloud Data Fusion -->
+            <div class="arch-node" id="archNodeCDF" onclick="scrollToSection('sectionSummary')" title="Cloud Data Fusion — ETL Pipeline">
+              <div class="arch-node-ring">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M6.5 17.5H5A4.5 4.5 0 015 8.5l.25.01A6 6 0 0116.75 7a4 4 0 013.25 4 4 4 0 01-4 4" stroke="#4285F4" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M9 16l3 3 3-3" stroke="#34A853" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 19v-5" stroke="#34A853" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <div class="arch-node-dot"></div>
+              </div>
+              <span class="arch-node-label">Cloud Data Fusion</span>
+            </div>
+
+            <div class="arch-connector" id="archConn4">
+              <div class="arch-connector-track"><div class="arch-connector-flow"></div></div>
+            </div>
+
+            <!-- BigQuery -->
+            <div class="arch-node" id="archNodeBQ" onclick="scrollToSection('sectionSummary')" title="BigQuery — Unified Data Warehouse">
+              <div class="arch-node-ring">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <path d="M11 2L20 7V15L11 20L2 15V7Z" stroke="#4285F4" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M11 2L20 7V15L11 20L2 15V7Z" fill="#4285F4" opacity="0.08"/>
+                  <circle cx="9.5" cy="10.5" r="3.2" stroke="#4285F4" stroke-width="1.6"/>
+                  <path d="M11.8 12.8L15 16" stroke="#4285F4" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div class="arch-node-dot"></div>
+              </div>
+              <span class="arch-node-label">BigQuery</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CRM Connectors -->
+        <h3 id="sectionCRM" style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">CRM</h3>
+        <div class="card-grid card-grid-2 mb-2">
+          <!-- CRM Selector -->
+          <div class="connector-card" id="sfCard">
+            <div class="connector-icon" style="background:rgba(0,112,210,0.1);" id="crmIcon">🏢</div>
+            <div style="margin-bottom:0.5rem;">
+              <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:0.35rem;">Select CRM Platform</label>
+              <select class="form-select" id="crmSelect" onchange="selectCRM(this.value)" style="width:100%;font-size:0.85rem;">
+                <option value="">— Choose a CRM —</option>
+                <option value="salesforce">Salesforce</option>
+                <option value="hubspot">HubSpot</option>
+                <option value="zoho">Zoho CRM</option>
+              </select>
+            </div>
+            <div class="connector-desc" id="crmDesc">Leads, Opportunities, Contacts & Account data</div>
+            <div class="connector-status disconnected" id="sfStatus">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+              Not Connected
+            </div>
+            <button class="btn-next" id="crmConnectBtn" style="width:100%;margin-top:0.75rem;display:none;" onclick="openOAuthFlow()">
+              Connect CRM →
+            </button>
+          </div>
+          <!-- CSV Upload -->
+          <div class="connector-card" id="csvCard" onclick="document.getElementById('csvUpload').click()">
+            <div class="connector-icon" style="background:rgba(16,185,129,0.1);">📄</div>
+            <div class="connector-name">CSV Upload</div>
+            <div class="connector-desc">Upload lead data, transactions & behavioral events</div>
+            <div class="connector-status disconnected" id="csvStatus">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+              No File
+            </div>
+            <input type="file" id="csvUpload" accept=".csv,.xlsx" style="display:none" onchange="handleCSVUpload(this)">
+            <div style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem;">
+              <button class="btn-back" style="width:100%;text-align:left;display:flex;align-items:center;gap:0.5rem;padding:0.55rem 0.75rem;font-size:0.82rem;" onclick="downloadTemplate()">
+                <span>⬇️</span>
+                <span>Download Excel Template</span>
+              </button>
+              <button class="btn-next" style="width:100%;display:flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.55rem 0.75rem;font-size:0.82rem;" onclick="document.getElementById('csvUpload').click()">
+                <span>📤</span>
+                <span>Upload CSV File</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics & Ad Platform Connectors -->
+        <h3 id="sectionGMP" style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">Google Marketing Platform</h3>
+        <div class="card-grid card-grid-3 mb-2">
+          <div class="connector-card" id="ga4Card">
+            <div class="connector-icon" style="background:rgba(245,158,11,0.1);">📈</div>
+            <div class="connector-name">Google Analytics 4</div>
+            <div class="connector-desc">Property views, search queries, session data</div>
+            <div class="connector-status disconnected" id="ga4Status">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+              Not Connected
+            </div>
+            <button class="gmp-connect-btn" id="ga4Btn" onclick="connectGMP('ga4')">Connect</button>
+          </div>
+          <div class="connector-card" id="gadsCard">
+            <div class="connector-icon" style="background:rgba(66,133,244,0.1);">📣</div>
+            <div class="connector-name">Google Ads</div>
+            <div class="connector-desc">Campaign performance, click data, conversions</div>
+            <div class="connector-status disconnected" id="gadsStatus">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+              Not Connected
+            </div>
+            <button class="gmp-connect-btn" id="gadsBtn" onclick="connectGMP('googleads')">Connect</button>
+          </div>
+          <div class="connector-card" id="dv360Card">
+            <div class="connector-icon" style="background:rgba(99,102,241,0.1);">🎯</div>
+            <div class="connector-name">Display & Video 360</div>
+            <div class="connector-desc">Programmatic campaign data, audience reach</div>
+            <div class="connector-status disconnected" id="dv360Status">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+              Not Connected
+            </div>
+            <button class="gmp-connect-btn" id="dv360Btn" onclick="connectGMP('dv360')">Connect</button>
+          </div>
+          <div class="connector-card" id="cm360Card">
+            <div class="connector-icon" style="background:rgba(6,182,212,0.1);">📋</div>
+            <div class="connector-name">Campaign Manager 360</div>
+            <div class="connector-desc">Floodlight tags, attribution, cross-channel</div>
+            <div class="connector-status disconnected" id="cm360Status">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+              Not Connected
+            </div>
+            <button class="gmp-connect-btn" id="cm360Btn" onclick="connectGMP('cm360')">Connect</button>
+          </div>
+          <div class="connector-card" id="sa360Card">
+            <div class="connector-icon" style="background:rgba(239,68,68,0.1);">🔍</div>
+            <div class="connector-name">Search Ads 360</div>
+            <div class="connector-desc">Search campaign management & bid strategies</div>
+            <div class="connector-status disconnected" id="sa360Status">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+              Not Connected
+            </div>
+            <button class="gmp-connect-btn" id="sa360Btn" onclick="connectGMP('sa360')">Connect</button>
+          </div>
+          <div class="connector-card" id="ga360Card">
+            <div class="connector-icon" style="background:rgba(251,188,5,0.1);">📊</div>
+            <div class="connector-name">GA 360</div>
+            <div class="connector-desc">Unsampled reports, BigQuery export & advanced analytics</div>
+            <div class="connector-status disconnected" id="ga360Status">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+              Not Connected
+            </div>
+            <button class="gmp-connect-btn" id="ga360Btn" onclick="connectGMP('ga360')">Connect</button>
+          </div>
+          <div class="connector-card" id="bqCard">
+            <div class="connector-icon" style="background:rgba(16,185,129,0.1);">🗄️</div>
+            <div class="connector-name">BigQuery</div>
+            <div class="connector-desc">Unified data warehouse — auto-provisioned</div>
+            <div class="connector-status disconnected" id="bqStatus">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+              Not Connected
+            </div>
+            <button class="gmp-connect-btn" id="bqBtn" onclick="connectGMP('bigquery')">Connect</button>
+          </div>
+        </div>
+
+        <!-- Connection Summary -->
+        <div class="card" id="connectionSummary" data-scroll-target="sectionSummary">
+          <div class="card-header">
+            <span class="card-title">Connection Summary</span>
+            <span class="badge badge-accent" id="connCount">0 of 9 connected</span>
+          </div>
+          <div class="card-grid card-grid-4">
+            <div class="stat-card"><div class="stat-label">Total Sources</div><div class="stat-value" id="totalSources">0</div></div>
+            <div class="stat-card" style="position:relative;">
+              <div class="stat-label">Records Available</div>
+              <div class="stat-value primary" id="totalRecords" style="cursor:default;">0</div>
+              <div id="recordsTooltip" style="
+                display:none;position:absolute;top:calc(100% + 10px);left:50%;
+                transform:translateX(-50%);width:240px;
+                background:#1e293b;border:1px solid var(--border-dark);
+                border-radius:10px;padding:0.75rem 0.9rem;
+                box-shadow:0 8px 30px rgba(0,0,0,0.35);z-index:999;
+                font-size:0.78rem;color:var(--text-muted);
+                pointer-events:none;
+              ">
+                <!-- tooltip arrow pointing up -->
+                <div style="position:absolute;top:-6px;left:50%;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;background:#1e293b;border-left:1px solid var(--border-dark);border-top:1px solid var(--border-dark);"></div>
+                <div style="font-size:0.7rem;font-weight:700;color:var(--text-white);letter-spacing:0.6px;text-transform:uppercase;margin-bottom:0.6rem;border-bottom:1px solid var(--border-dark);padding-bottom:0.4rem;">Records by Source</div>
+                <div id="recordsBreakdown" style="display:flex;flex-direction:column;gap:0.35rem;"></div>
+              </div>
+            </div>
+            <div class="stat-card"><div class="stat-label">Data Freshness</div><div class="stat-value" id="dataFreshness">—&nbsp;Not Active</div></div>
+            <div class="stat-card"><div class="stat-label">Pipeline Status</div><div class="stat-value" id="pipelineStatus">⏸&nbsp;Pending</div></div>
+          </div>
+        </div>
+      </section>
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+  <div id="aiAdvisorRoot"></div>
+
+  <!-- Google OAuth Modal -->
+  <div id="googleOAuthOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:10001;align-items:center;justify-content:center;backdrop-filter:blur(3px);">
+    <div style="width:400px;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.35);font-family:'Google Sans',sans-serif;">
+
+      <!-- Fake browser chrome -->
+      <div style="background:#2d2d2d;padding:8px 14px;display:flex;align-items:center;gap:8px;">
+        <span style="width:12px;height:12px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+        <span style="width:12px;height:12px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>
+        <span style="width:12px;height:12px;border-radius:50%;background:#10b981;display:inline-block;"></span>
+        <div style="flex:1;background:#1a1a1a;border-radius:4px;padding:4px 10px;margin-left:6px;font-size:0.72rem;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+          <span style="color:#10b981;">🔒</span> accounts.google.com
+        </div>
+      </div>
+
+      <!-- Step 1: Account Picker -->
+      <div id="gOAuthStep1" style="background:#fff;padding:2rem 2rem 1.5rem;">
+        <div style="text-align:center;margin-bottom:1.5rem;">
+          <!-- Google logo -->
+          <div style="font-size:1.5rem;font-weight:700;margin-bottom:1rem;">
+            <span style="color:#4285F4;">G</span><span style="color:#EA4335;">o</span><span style="color:#FBBC05;">o</span><span style="color:#4285F4;">g</span><span style="color:#34A853;">l</span><span style="color:#EA4335;">e</span>
+          </div>
+          <div style="font-size:1.1rem;font-weight:500;color:#202124;">Choose an account</div>
+          <div style="font-size:0.8rem;color:#5f6368;margin-top:0.25rem;">to continue to <strong>APEX AI</strong></div>
+        </div>
+        <div onclick="gOAuthNext()" style="display:flex;align-items:center;gap:0.85rem;padding:0.75rem 1rem;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='#f8f9fa'" onmouseout="this.style.background='#fff'">
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.85rem;flex-shrink:0;">AD</div>
+          <div>
+            <div style="font-size:0.88rem;font-weight:500;color:#202124;">Admin User</div>
+            <div style="font-size:0.78rem;color:#5f6368;">admin@pwc-gtech.com</div>
+          </div>
+          <div style="margin-left:auto;color:#5f6368;font-size:1rem;">›</div>
+        </div>
+        <div style="text-align:center;margin-top:1rem;font-size:0.78rem;color:#4285F4;cursor:pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Use another account</div>
+      </div>
+
+      <!-- Step 2: Consent / Scopes -->
+      <div id="gOAuthStep2" style="display:none;background:#fff;padding:2rem 2rem 1.5rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+          <div style="font-size:1.1rem;font-weight:700;"><span style="color:#4285F4;">G</span><span style="color:#EA4335;">o</span><span style="color:#FBBC05;">o</span><span style="color:#4285F4;">g</span><span style="color:#34A853;">l</span><span style="color:#EA4335;">e</span></div>
+          <div style="font-size:0.75rem;color:#5f6368;">→</div>
+          <div style="width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:0.8rem;">A</div>
+          <div style="font-size:0.82rem;font-weight:600;color:#202124;">APEX AI</div>
+        </div>
+        <div style="font-size:0.95rem;font-weight:500;color:#202124;margin-bottom:0.25rem;">APEX AI wants access to your Google Account</div>
+        <div style="font-size:0.78rem;color:#5f6368;margin-bottom:1rem;">admin@pwc-gtech.com</div>
+        <div style="border:1px solid #e0e0e0;border-radius:8px;padding:0.85rem 1rem;margin-bottom:1.25rem;">
+          <div style="font-size:0.75rem;font-weight:600;color:#202124;margin-bottom:0.6rem;">This will allow APEX AI to:</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.5rem;">
+            <li style="font-size:0.8rem;color:#3c4043;display:flex;align-items:flex-start;gap:8px;"><span style="color:#34A853;margin-top:1px;">✓</span> View and manage your Google Ads campaigns</li>
+            <li style="font-size:0.8rem;color:#3c4043;display:flex;align-items:flex-start;gap:8px;"><span style="color:#34A853;margin-top:1px;">✓</span> Read Google Analytics properties and reports</li>
+            <li style="font-size:0.8rem;color:#3c4043;display:flex;align-items:flex-start;gap:8px;"><span style="color:#34A853;margin-top:1px;">✓</span> Access Display & Video 360 data</li>
+            <li style="font-size:0.8rem;color:#3c4043;display:flex;align-items:flex-start;gap:8px;"><span style="color:#34A853;margin-top:1px;">✓</span> View Campaign Manager 360 reports</li>
+            <li style="font-size:0.8rem;color:#3c4043;display:flex;align-items:flex-start;gap:8px;"><span style="color:#34A853;margin-top:1px;">✓</span> Read Search Ads 360 campaign data</li>
+            <li style="font-size:0.8rem;color:#3c4043;display:flex;align-items:flex-start;gap:8px;"><span style="color:#34A853;margin-top:1px;">✓</span> Access Google Analytics 360 unsampled reports</li>
+            <li style="font-size:0.8rem;color:#3c4043;display:flex;align-items:flex-start;gap:8px;"><span style="color:#34A853;margin-top:1px;">✓</span> Read and write BigQuery datasets and tables</li>
+          </ul>
+        </div>
+        <div style="font-size:0.72rem;color:#5f6368;margin-bottom:1rem;">Make sure you trust APEX AI. You may be sharing sensitive info. See APEX AI's <span style="color:#4285F4;cursor:pointer;">Privacy Policy</span> and <span style="color:#4285F4;cursor:pointer;">Terms of Service</span>.</div>
+        <div style="display:flex;gap:0.75rem;">
+          <button onclick="closeGoogleOAuth()" style="flex:1;padding:0.6rem;border:none;background:transparent;font-size:0.85rem;color:#4285F4;cursor:pointer;border-radius:4px;font-weight:500;" onmouseover="this.style.background='#f0f4ff'" onmouseout="this.style.background='transparent'">Cancel</button>
+          <button onclick="gOAuthAllow()" style="flex:2;padding:0.6rem;border:none;background:#4285F4;color:#fff;font-size:0.85rem;font-weight:600;cursor:pointer;border-radius:4px;">Allow</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Authorizing -->
+      <div id="gOAuthStep3" style="display:none;background:#fff;padding:2.5rem;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:1rem;animation:spin 1s linear infinite;display:inline-block;">⟳</div>
+        <div style="font-size:0.95rem;font-weight:500;color:#202124;margin-bottom:0.25rem;">Signing you in…</div>
+        <div style="font-size:0.78rem;color:#5f6368;">Exchanging authorization code with Google</div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    #googleOAuthOverlay { display: none; }
+    #googleOAuthOverlay.active { display: flex; }
+  </style>
+
+  <!-- OAuth Flow Modal -->
+  <div id="oauthOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:10000;align-items:center;justify-content:center;backdrop-filter:blur(3px);">
+    <div id="oauthModal" style="width:420px;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.4);font-family:inherit;">
+
+      <!-- Fake browser chrome -->
+      <div id="oauthBrowserBar" style="background:#2d2d2d;padding:8px 14px;display:flex;align-items:center;gap:8px;">
+        <span style="width:12px;height:12px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+        <span style="width:12px;height:12px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>
+        <span style="width:12px;height:12px;border-radius:50%;background:#10b981;display:inline-block;"></span>
+        <div style="flex:1;background:#1a1a1a;border-radius:4px;padding:4px 10px;margin-left:6px;font-size:0.72rem;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+          <span style="color:#10b981;">🔒</span>
+          <span id="oauthDomain">login.salesforce.com</span>
+        </div>
+      </div>
+
+      <!-- Step 1: CRM Login -->
+      <div id="oauthStep1" style="background:#fff;padding:2rem;">
+        <div style="text-align:center;margin-bottom:1.5rem;">
+          <div id="oauthCrmLogo" style="font-size:2.5rem;margin-bottom:0.5rem;">🏢</div>
+          <div id="oauthCrmName" style="font-size:1.2rem;font-weight:700;color:#1e293b;">Salesforce</div>
+          <div style="font-size:0.8rem;color:#64748b;margin-top:0.25rem;">Sign in to continue to APEX AI</div>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label style="font-size:0.75rem;color:#64748b;display:block;margin-bottom:4px;">Email</label>
+          <input type="email" value="admin@pwc-gtech.com" style="width:100%;padding:0.6rem 0.75rem;border:1px solid #e2e8f0;border-radius:6px;font-size:0.875rem;box-sizing:border-box;color:#1e293b;">
+        </div>
+        <div style="margin-bottom:1.25rem;">
+          <label style="font-size:0.75rem;color:#64748b;display:block;margin-bottom:4px;">Password</label>
+          <input type="password" value="demo1234" style="width:100%;padding:0.6rem 0.75rem;border:1px solid #e2e8f0;border-radius:6px;font-size:0.875rem;box-sizing:border-box;">
+        </div>
+        <button id="oauthSignInBtn" onclick="oauthNextStep()" style="width:100%;padding:0.75rem;border:none;border-radius:6px;font-size:0.9rem;font-weight:600;color:#fff;cursor:pointer;transition:opacity 0.2s;">
+          Sign In
+        </button>
+        <div style="text-align:center;margin-top:1rem;font-size:0.72rem;color:#94a3b8;">
+          You are signing in on behalf of <strong>APEX AI — Audience Intelligence</strong>
+        </div>
+      </div>
+
+      <!-- Step 2: Permissions -->
+      <div id="oauthStep2" style="display:none;background:#fff;padding:2rem;">
+        <div style="text-align:center;margin-bottom:1.25rem;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:0.75rem;margin-bottom:0.75rem;">
+            <div style="font-size:1.8rem;" id="oauthPermLogo">🏢</div>
+            <div style="font-size:1.2rem;color:#94a3b8;">→</div>
+            <div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:1rem;">A</div>
+          </div>
+          <div style="font-size:1rem;font-weight:700;color:#1e293b;"><span id="oauthPermCrm">Salesforce</span> → APEX AI</div>
+          <div style="font-size:0.8rem;color:#64748b;margin-top:0.25rem;"><strong>APEX AI</strong> is requesting access to your account</div>
+        </div>
+        <div style="background:#f8fafc;border-radius:8px;padding:1rem;margin-bottom:1.25rem;">
+          <div style="font-size:0.75rem;font-weight:600;color:#475569;margin-bottom:0.6rem;text-transform:uppercase;letter-spacing:0.5px;">Permissions Requested</div>
+          <ul id="oauthPermList" style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.5rem;"></ul>
+        </div>
+        <div style="display:flex;gap:0.75rem;">
+          <button onclick="closeOAuthModal()" style="flex:1;padding:0.65rem;border:1px solid #e2e8f0;border-radius:6px;background:#fff;font-size:0.85rem;color:#64748b;cursor:pointer;">Cancel</button>
+          <button id="oauthApproveBtn" onclick="oauthNextStep()" style="flex:2;padding:0.65rem;border:none;border-radius:6px;font-size:0.85rem;font-weight:600;color:#fff;cursor:pointer;">
+            Approve Access
+          </button>
+        </div>
+        <div style="text-align:center;margin-top:0.75rem;font-size:0.7rem;color:#94a3b8;">
+          🔒 This token does not expose your password to APEX AI
+        </div>
+      </div>
+
+      <!-- Step 3: Authorizing -->
+      <div id="oauthStep3" style="display:none;background:#fff;padding:2.5rem;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:1rem;animation:spin 1s linear infinite;display:inline-block;">⟳</div>
+        <div style="font-size:1rem;font-weight:600;color:#1e293b;margin-bottom:0.25rem;">Authorizing…</div>
+        <div style="font-size:0.8rem;color:#64748b;">Exchanging token with <span id="oauthDomain2">login.salesforce.com</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <style>
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    #oauthOverlay { display: none; }
+    #oauthOverlay.active { display: flex; }
+  </style>
+
+  <script src="../js/dataSimulator.js"></script>
+  <script src="../js/uiInteractions.js"></script>
+  <script src="../js/advisorAgent.js"></script>
+  <script>
+    let connectedSources = [];
+    // In-memory accumulator — avoids race conditions when multiple platforms
+    // connect in quick succession (all read same sessionStorage before any writes back)
+    let accumulatedSpend = 0;
+
+    // Platforms that contribute to ad spend (GA4 is analytics/tracking only)
+    const SPEND_PLATFORMS = ['googleads', 'dv360', 'cm360', 'sa360'];
+
+    const CRM_CONFIG = {
+      salesforce: {
+        icon: '🏢', label: 'Salesforce',
+        desc: 'Leads, Opportunities, Contacts & Account data',
+        domain: 'login.salesforce.com',
+        color: '#0070D2',
+        permissions: ['Read Contacts & Leads', 'Write Leads & Opportunities', 'Read Account & Activity Data', 'Access Reports & Dashboards']
+      },
+      hubspot: {
+        icon: '🟠', label: 'HubSpot',
+        desc: 'Contacts, Deals, Companies & Marketing activity data',
+        domain: 'app.hubspot.com',
+        color: '#FF7A59',
+        permissions: ['Read Contacts', 'Write Deals', 'Read Companies', 'Read Marketing Activity', 'Access CRM Lists']
+      },
+      zoho: {
+        icon: '🔵', label: 'Zoho CRM',
+        desc: 'Leads, Contacts, Accounts & Sales pipeline data',
+        domain: 'accounts.zoho.com',
+        color: '#E42527',
+        permissions: ['Read Leads & Contacts', 'Read Account Records', 'Read Sales Pipeline', 'Access Analytics & Reports']
+      }
+    };
+
+    /* ---- OAuth Modal ---- */
+    let oauthCurrentCRM = null;
+    let oauthStep = 1;
+
+    function openOAuthFlow() {
+      if (!selectedCRM) { showToast('Please select a CRM first', 'error'); return; }
+      const cfg = CRM_CONFIG[selectedCRM];
+      oauthCurrentCRM = selectedCRM;
+      oauthStep = 1;
+
+      // Populate Step 1
+      document.getElementById('oauthCrmLogo').textContent = cfg.icon;
+      document.getElementById('oauthCrmName').textContent = cfg.label;
+      document.getElementById('oauthDomain').textContent = cfg.domain;
+      document.getElementById('oauthDomain2').textContent = cfg.domain;
+      document.getElementById('oauthSignInBtn').style.background = cfg.color;
+
+      // Populate Step 2
+      document.getElementById('oauthPermLogo').textContent = cfg.icon;
+      document.getElementById('oauthPermCrm').textContent = cfg.label;
+      document.getElementById('oauthApproveBtn').style.background = cfg.color;
+      const permList = document.getElementById('oauthPermList');
+      permList.innerHTML = cfg.permissions.map(p => `
+        <li style="display:flex;align-items:center;gap:8px;font-size:0.82rem;color:#374151;">
+          <span style="color:#10b981;font-weight:700;">✓</span> ${p}
+        </li>`).join('');
+
+      // Show overlay
+      document.getElementById('oauthStep1').style.display = 'block';
+      document.getElementById('oauthStep2').style.display = 'none';
+      document.getElementById('oauthStep3').style.display = 'none';
+      document.getElementById('oauthOverlay').classList.add('active');
+    }
+
+    function oauthNextStep() {
+      oauthStep++;
+      document.getElementById('oauthStep1').style.display = 'none';
+      document.getElementById('oauthStep2').style.display = 'none';
+      document.getElementById('oauthStep3').style.display = 'none';
+
+      if (oauthStep === 2) {
+        document.getElementById('oauthStep2').style.display = 'block';
+      } else if (oauthStep === 3) {
+        document.getElementById('oauthStep3').style.display = 'block';
+        // Auto-complete after 1.5s
+        setTimeout(() => {
+          closeOAuthModal();
+          connectSource('salesforce_crm'); // uses selectedCRM internally
+        }, 1500);
+      }
+    }
+
+    const GMP_BTN_MAP = {
+      ga4: 'ga4Btn', googleads: 'gadsBtn',
+      dv360: 'dv360Btn', cm360: 'cm360Btn', sa360: 'sa360Btn', ga360: 'ga360Btn',
+      bigquery: 'bqBtn'
+    };
+
+    const GMP_LABELS = {
+      ga4: 'Google Analytics 4', googleads: 'Google Ads', dv360: 'Display & Video 360',
+      cm360: 'Campaign Manager 360', sa360: 'Search Ads 360', ga360: 'GA 360',
+      bigquery: 'BigQuery'
+    };
+
+    // Google OAuth — fires only once for all Google platforms
+    let googleOAuthDone = sessionStorage.getItem('apex_google_oauth') === 'done';
+    let pendingGMPSource = null;
+
+    function connectGMP(source) {
+      if (connectedSources.includes(source)) return;
+      pendingGMPSource = source;
+      if (!googleOAuthDone) {
+        openGoogleOAuth();
+      } else {
+        proceedGMPConnect(source);
+      }
+    }
+
+    function proceedGMPConnect(source) {
+      const btn = document.getElementById(GMP_BTN_MAP[source]);
+      if (btn) { btn.disabled = true; btn.textContent = 'Connecting…'; }
+      connectSource(source);
+    }
+
+    function disconnectGMP(source) {
+      // Remove from connected list
+      connectedSources = connectedSources.filter(s => s !== source);
+      saveSession('connectedSources', connectedSources);
+
+      // Reset button back to Connect
+      const btn = document.getElementById(GMP_BTN_MAP[source]);
+      if (btn) {
+        btn.textContent = 'Connect';
+        btn.classList.remove('connected');
+        btn.disabled = false;
+        btn.onclick = () => connectGMP(source);
+      }
+
+      // Reset status dot
+      const statusIds = {
+        ga4: 'ga4Status', googleads: 'gadsStatus', ga360: 'ga360Status',
+        dv360: 'dv360Status', cm360: 'cm360Status', sa360: 'sa360Status',
+        bigquery: 'bqStatus'
+      };
+      const cardIds = {
+        ga4: 'ga4Card', googleads: 'gadsCard', ga360: 'ga360Card',
+        dv360: 'dv360Card', cm360: 'cm360Card', sa360: 'sa360Card',
+        bigquery: 'bqCard'
+      };
+      const statusEl = document.getElementById(statusIds[source]);
+      if (statusEl) {
+        statusEl.className = 'connector-status disconnected';
+        statusEl.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span> Not Connected';
+      }
+      const cardEl = document.getElementById(cardIds[source]);
+      if (cardEl) cardEl.classList.remove('connected');
+
+      // Deduct spend if this is a spend platform
+      if (SPEND_PLATFORMS.includes(source)) {
+        const vc = getVertical();
+        const contribution = (vc.platform_spend || {})[source] || 0;
+        accumulatedSpend = parseFloat(Math.max(0, accumulatedSpend - contribution).toFixed(2));
+        updateSpendBadge();
+      }
+
+      showToast((GMP_LABELS[source] || source) + ' disconnected', 'info');
+      updateSummary();
+    }
+
+    /* ---- Google OAuth Modal ---- */
+    function openGoogleOAuth() {
+      document.getElementById('gOAuthStep1').style.display = 'block';
+      document.getElementById('gOAuthStep2').style.display = 'none';
+      document.getElementById('gOAuthStep3').style.display = 'none';
+      document.getElementById('googleOAuthOverlay').classList.add('active');
+    }
+
+    function gOAuthNext() {
+      document.getElementById('gOAuthStep1').style.display = 'none';
+      document.getElementById('gOAuthStep2').style.display = 'block';
+      document.getElementById('gOAuthStep3').style.display = 'none';
+    }
+
+    function gOAuthAllow() {
+      document.getElementById('gOAuthStep1').style.display = 'none';
+      document.getElementById('gOAuthStep2').style.display = 'none';
+      document.getElementById('gOAuthStep3').style.display = 'block';
+      setTimeout(() => {
+        closeGoogleOAuth();
+        googleOAuthDone = true;
+        sessionStorage.setItem('apex_google_oauth', 'done');
+        if (pendingGMPSource) proceedGMPConnect(pendingGMPSource);
+      }, 1500);
+    }
+
+    function closeGoogleOAuth() {
+      document.getElementById('googleOAuthOverlay').classList.remove('active');
+    }
+
+    function resetCRMSelection() {
+      // Remove whichever CRM was connected from connectedSources
+      const crmKeys = ['salesforce', 'hubspot', 'zoho'];
+      connectedSources = connectedSources.filter(s => !crmKeys.includes(s));
+      saveSession('connectedSources', connectedSources);
+      selectedCRM = null;
+
+      // Re-enable dropdown and reset UI
+      const sel = document.getElementById('crmSelect');
+      sel.disabled = false;
+      sel.value = '';
+
+      document.getElementById('crmIcon').textContent = '🏢';
+      document.getElementById('crmDesc').textContent = 'Leads, Opportunities, Contacts & Account data';
+
+      const status = document.getElementById('sfStatus');
+      status.className = 'connector-status disconnected';
+      status.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span> Not Connected';
+
+      const btn = document.getElementById('crmConnectBtn');
+      btn.style.display = 'none';
+      btn.disabled = false;
+      btn.style.background = '';
+
+      const changeLink = document.getElementById('crmChangeLink');
+      if (changeLink) changeLink.remove();
+
+      const card = document.getElementById('sfCard');
+      card.classList.remove('connected');
+
+      updateSummary();
+      showToast('CRM disconnected', 'info');
+    }
+
+    function closeOAuthModal() {
+      document.getElementById('oauthOverlay').classList.remove('active');
+      oauthStep = 1;
+    }
+
+    let selectedCRM = null;
+
+    function selectCRM(value) {
+      selectedCRM = value || null;
+      const cfg = CRM_CONFIG[value];
+      const btn = document.getElementById('crmConnectBtn');
+      const status = document.getElementById('sfStatus');
+
+      if (cfg) {
+        document.getElementById('crmIcon').textContent = cfg.icon;
+        document.getElementById('crmDesc').textContent = cfg.desc;
+        btn.textContent = 'Connect ' + cfg.label + ' →';
+        btn.style.display = 'block';
+        // Reset to disconnected if a new CRM is chosen after one was connected
+        if (!connectedSources.includes('salesforce_crm')) {
+          status.className = 'connector-status disconnected';
+          status.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span> Not Connected';
+        }
+      } else {
+        btn.style.display = 'none';
+        document.getElementById('crmIcon').textContent = '🏢';
+        document.getElementById('crmDesc').textContent = 'Leads, Opportunities, Contacts & Account data';
+      }
+    }
+
+    function downloadTemplate() {
+      // Build CSV template with vertical-aware column headers
+      const vc = getVertical();
+      const headers = [
+        'lead_id', 'name', 'email', 'phone', 'city', 'pincode',
+        'income_bracket', vc.item_interest || 'property_interest',
+        'source', 'lead_score', 'page_views', 'time_on_site_min',
+        'searches', vc.transaction_label ? vc.transaction_label.toLowerCase() + '_value' : 'transaction_value',
+        'created_date'
+      ];
+      const exampleRow = [
+        'L001', 'Sample Name', 'sample@email.com', '9900000000',
+        'Mumbai', '400001', '₹25L–50L', 'Example Interest',
+        'Google Ads', '72', '14', '28', '6', '450000', '01-04-2026'
+      ];
+      const csv = [headers.join(','), exampleRow.join(',')].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'APEX_AI_Upload_Template.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Template downloaded — fill in your data and upload', 'success');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id) || document.querySelector('[data-scroll-target="' + id + '"]');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateSpendBadge() {
+      const display = '₹' + accumulatedSpend.toFixed(2).replace(/\.00$/, '') + ' Cr/month';
+      sessionStorage.setItem('apex_spend_cr', String(accumulatedSpend));
+      sessionStorage.setItem('apex_spend', display);
+      const badge = document.querySelector('.header-spend-badge');
+      if (badge) badge.textContent = 'Monthly Ad Spend: ' + display;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp('data-connect');
+      document.querySelector('.page-title').textContent = 'Data Connections';
+
+      // Records tooltip hover
+      const recVal = document.getElementById('totalRecords');
+      const recTip = document.getElementById('recordsTooltip');
+      recVal.addEventListener('mouseenter', () => { if (connectedSources.filter(s => (RECORDS_MAP[s]?.records||0)>0).length > 0) recTip.style.display = 'block'; });
+      recVal.addEventListener('mouseleave', () => { recTip.style.display = 'none'; });
+      // Restore accumulated spend from sessionStorage on page load/return
+      accumulatedSpend = parseFloat(sessionStorage.getItem('apex_spend_cr') || '0');
+      const saved = loadSession('connectedSources');
+      if (saved) {
+        // Pre-mark as pending so connectSource guard passes, then restore UI
+        connectedSources = saved;
+        saved.forEach(s => connectSourceUI(s));
+      }
+      updateArchBanner();
+    });
+
+    function connectSource(source) {
+      // For CRM card, use the selected CRM platform
+      if (source === 'salesforce_crm') {
+        if (!selectedCRM) { showToast('Please select a CRM first', 'error'); return; }
+        source = selectedCRM;
+      }
+      if (connectedSources.includes(source)) return;
+      // Mark as pending immediately to prevent double-clicks
+      connectedSources.push(source);
+      const card = document.getElementById(
+        ['salesforce','hubspot','zoho'].includes(source) ? 'sfCard' :
+        source === 'ga4' ? 'ga4Card' : source === 'googleads' ? 'gadsCard' :
+        source === 'dv360' ? 'dv360Card' : source === 'cm360' ? 'cm360Card' :
+        source === 'sa360' ? 'sa360Card' : source === 'ga360' ? 'ga360Card' :
+        source === 'bigquery' ? 'bqCard' : null);
+
+      simulateLoading(card, 1500, () => {
+        saveSession('connectedSources', connectedSources);
+        connectSourceUI(source);
+        const label = CRM_CONFIG[source] ? CRM_CONFIG[source].label : (GMP_LABELS[source] || source.toUpperCase());
+        showToast(label + ' connected successfully!', 'success');
+
+        // Accumulate spend for ad platforms using in-memory variable (race-condition safe)
+        if (SPEND_PLATFORMS.includes(source)) {
+          const vc = getVertical();
+          const contribution = (vc.platform_spend || {})[source] || 0;
+          accumulatedSpend = parseFloat((accumulatedSpend + contribution).toFixed(2));
+          updateSpendBadge();
+        }
+      });
+    }
+
+    function connectSourceUI(source) {
+      // All CRM variants map to the same card/status element
+      const isCRM = ['salesforce', 'hubspot', 'zoho'].includes(source);
+      const statusMap = {
+        salesforce: 'sfStatus', hubspot: 'sfStatus', zoho: 'sfStatus',
+        ga4: 'ga4Status', googleads: 'gadsStatus', ga360: 'ga360Status',
+        dv360: 'dv360Status', cm360: 'cm360Status', sa360: 'sa360Status',
+        bigquery: 'bqStatus'
+      };
+      const cardMap = {
+        salesforce: 'sfCard', hubspot: 'sfCard', zoho: 'sfCard',
+        ga4: 'ga4Card', googleads: 'gadsCard', ga360: 'ga360Card',
+        dv360: 'dv360Card', cm360: 'cm360Card', sa360: 'sa360Card',
+        bigquery: 'bqCard'
+      };
+
+      // For CRM: show connected state but keep dropdown enabled for switching
+      if (isCRM && CRM_CONFIG[source]) {
+        const cfg = CRM_CONFIG[source];
+        const btn = document.getElementById('crmConnectBtn');
+        if (btn) {
+          btn.disabled = false;
+          btn.style.display = 'none'; // hide connect btn — show change link instead
+        }
+        // Show a Disconnect button below the status
+        const existing = document.getElementById('crmChangeLink');
+        if (!existing) {
+          const disconnectBtn = document.createElement('button');
+          disconnectBtn.id = 'crmChangeLink';
+          disconnectBtn.className = 'gmp-connect-btn connected';
+          disconnectBtn.style.cssText = 'width:100%;margin-top:0.75rem;';
+          disconnectBtn.textContent = 'Disconnect';
+          disconnectBtn.onclick = resetCRMSelection;
+          document.getElementById('sfStatus').insertAdjacentElement('afterend', disconnectBtn);
+        }
+        document.getElementById('crmSelect').disabled = true;
+      }
+      const recordsMap = {
+        salesforce: 25000, hubspot: 25000, zoho: 25000,
+        ga4: 185000, ga360: 210000, googleads: 92000,
+        dv360: 67000, cm360: 45000, sa360: 38000, csv: 12000,
+        bigquery: 0
+      };
+
+      const statusEl = document.getElementById(statusMap[source]);
+      const cardEl = document.getElementById(cardMap[source]);
+      if (statusEl) {
+        statusEl.className = 'connector-status connected';
+        statusEl.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;"></span> Connected';
+      }
+      if (cardEl) cardEl.classList.add('connected');
+      // Update GMP connect button → Disconnect
+      if (GMP_BTN_MAP && GMP_BTN_MAP[source]) {
+        const gmpBtn = document.getElementById(GMP_BTN_MAP[source]);
+        if (gmpBtn) {
+          gmpBtn.textContent = 'Disconnect';
+          gmpBtn.classList.add('connected');
+          gmpBtn.disabled = false;
+          gmpBtn.onclick = () => disconnectGMP(source);
+        }
+      }
+
+      updateSummary();
+    }
+
+    function handleCSVUpload(input) {
+      if (input.files.length > 0) {
+        connectedSources.push('csv');
+        saveSession('connectedSources', connectedSources);
+        const csvStatus = document.getElementById('csvStatus');
+        csvStatus.className = 'connector-status connected';
+        csvStatus.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;"></span> ' + input.files[0].name;
+        document.getElementById('csvCard').classList.add('connected');
+        showToast('CSV uploaded — ' + input.files[0].name, 'success');
+        updateSummary();
+      }
+    }
+
+    const RECORDS_MAP = {
+      salesforce:  { label: 'Salesforce',             records: 25000  },
+      hubspot:     { label: 'HubSpot',                records: 25000  },
+      zoho:        { label: 'Zoho CRM',               records: 25000  },
+      ga4:         { label: 'Google Analytics 4',     records: 185000 },
+      ga360:       { label: 'GA 360',                 records: 210000 },
+      googleads:   { label: 'Google Ads',             records: 92000  },
+      dv360:       { label: 'Display & Video 360',    records: 67000  },
+      cm360:       { label: 'Campaign Manager 360',   records: 45000  },
+      sa360:       { label: 'Search Ads 360',         records: 38000  },
+      csv:         { label: 'CSV Upload',             records: 12000  },
+      bigquery:    { label: 'BigQuery',               records: 0      }
+    };
+
+    function updateSummary() {
+      const count = connectedSources.length;
+      document.getElementById('connCount').textContent = count + ' of 9 connected';
+      document.getElementById('totalSources').textContent = count;
+
+      const records = connectedSources.reduce((sum, s) => sum + (RECORDS_MAP[s]?.records || 0), 0);
+      document.getElementById('totalRecords').textContent = formatNumber(records);
+
+      // Build tooltip breakdown
+      const breakdown = document.getElementById('recordsBreakdown');
+      const contributing = connectedSources.filter(s => (RECORDS_MAP[s]?.records || 0) > 0);
+      if (contributing.length === 0) {
+        breakdown.innerHTML = '<div style="color:var(--text-muted);font-style:italic;">No data sources connected yet</div>';
+      } else {
+        breakdown.innerHTML = contributing.map(s => {
+          const { label, records: r } = RECORDS_MAP[s];
+          const pct = records > 0 ? Math.round((r / records) * 100) : 0;
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span style="color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;" title="${label}">${label}</span>
+              <span style="color:var(--primary-light);font-weight:600;white-space:nowrap;">${formatNumber(r)}</span>
+            </div>
+            <div style="height:3px;background:var(--border-dark);border-radius:2px;margin-bottom:0.2rem;">
+              <div style="height:3px;width:${pct}%;background:var(--primary);border-radius:2px;"></div>
+            </div>`;
+        }).join('') + `
+          <div style="border-top:1px solid var(--border-dark);margin-top:0.4rem;padding-top:0.4rem;display:flex;justify-content:space-between;">
+            <span style="color:var(--text-white);font-weight:600;">Total</span>
+            <span style="color:var(--primary-light);font-weight:700;">${formatNumber(records)}</span>
+          </div>`;
+      }
+
+      // Data Freshness — reflects whether live data sources are feeding the pipeline
+      const freshnessEl = document.getElementById('dataFreshness');
+      const pipelineEl  = document.getElementById('pipelineStatus');
+      const hasBQ       = connectedSources.includes('bigquery');
+      const liveCount   = connectedSources.filter(s => s !== 'bigquery' && s !== 'csv').length;
+
+      if (count === 0) {
+        freshnessEl.textContent = '— Not Active';
+        freshnessEl.style.color = 'var(--text-muted)';
+        pipelineEl.textContent  = '⏸ Pending';
+        pipelineEl.style.color  = 'var(--text-muted)';
+      } else if (liveCount === 0) {
+        // Only offline sources connected (CSV/BQ only)
+        freshnessEl.textContent = '🕐 Batch Only';
+        freshnessEl.style.color = '#f59e0b';
+        pipelineEl.textContent  = '⚙️ Configuring';
+        pipelineEl.style.color  = '#6366f1';
+      } else if (liveCount >= 1 && liveCount <= 2) {
+        // A few live sources but pipeline not fully wired
+        freshnessEl.textContent = '🕐 Partial';
+        freshnessEl.style.color = '#f59e0b';
+        pipelineEl.textContent  = '⚙️ Configuring';
+        pipelineEl.style.color  = '#6366f1';
+      } else if (liveCount >= 3 && !hasBQ) {
+        // Good coverage but no warehouse to land data into yet
+        freshnessEl.textContent = '🔄 Syncing';
+        freshnessEl.style.color = '#6366f1';
+        pipelineEl.textContent  = '⚙️ Configuring';
+        pipelineEl.style.color  = '#6366f1';
+      } else {
+        // 3+ live sources + BigQuery — pipeline is fully operational
+        freshnessEl.textContent = '✅ Live';
+        freshnessEl.style.color = 'var(--green)';
+        pipelineEl.textContent  = '🟢 Active';
+        pipelineEl.style.color  = 'var(--green)';
+      }
+
+      updateArchBanner();
+    }
+
+    function updateArchBanner() {
+      const cs = connectedSources;
+      const hasCRM       = cs.some(s => ['salesforce','hubspot','zoho','csv'].includes(s));
+      const hasGA        = cs.some(s => ['ga4','ga360'].includes(s));
+      const hasPlatforms = cs.some(s => ['googleads','dv360','cm360','sa360'].includes(s));
+      const hasBQ        = cs.includes('bigquery');
+      const hasAny       = cs.length > 0;
+
+      setArchState('archNodeCRM',       hasCRM       ? 'done' : '');
+      setArchState('archNodeGA4',       hasGA        ? 'done' : '');
+      setArchState('archNodePlatforms', hasPlatforms ? 'done' : '');
+      setArchState('archNodeCDF',       hasBQ        ? 'done' : hasAny ? 'active' : '');
+      setArchState('archNodeBQ',        hasBQ        ? 'done' : hasAny ? 'active' : '');
+
+      setArchState('archConn1', hasCRM       ? 'done'   : '');
+      setArchState('archConn2', hasGA        ? 'done'   : hasCRM       ? 'active' : '');
+      setArchState('archConn3', hasPlatforms ? 'done'   : hasGA        ? 'active' : '');
+      setArchState('archConn4', hasBQ        ? 'done'   : hasAny       ? 'active' : '');
+    }
+
+    function setArchState(id, state) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('done', 'active');
+      if (state) el.classList.add(state);
+    }
+  </script>
+</body>
+</html>

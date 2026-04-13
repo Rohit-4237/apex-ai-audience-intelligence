@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX AI — Feature Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="app-sidebar" id="appSidebar"></aside>
+    <div class="app-main">
+      <header class="app-header" id="appHeader"></header>
+      <section class="app-page">
+        <h1 class="page-title">Feature Engineering & Pipeline Configuration</h1>
+        <p class="page-subtitle">Configure the Dataflow feature engineering pipeline. Transform raw data into ML-ready signals for propensity scoring, pLTV prediction, and audience segmentation.</p>
+
+        <!-- Pipeline Visual -->
+        <div class="card mb-2">
+          <div class="card-header">
+            <span class="card-title">🔧 Feature Engineering Pipeline</span>
+            <span class="badge badge-green">● Pipeline Active</span>
+          </div>
+          <div class="pipeline-visual">
+            <div class="pipeline-stage done">
+              <span class="pipeline-icon">📥</span>
+              <span class="pipeline-label">Raw Data</span>
+              <span class="pipeline-count">26,220 records</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-stage done">
+              <span class="pipeline-icon">🧹</span>
+              <span class="pipeline-label">Data Cleaning</span>
+              <span class="pipeline-count">25,810 valid</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-stage done">
+              <span class="pipeline-icon">🔗</span>
+              <span class="pipeline-label">Identity Resolution</span>
+              <span class="pipeline-count">24,650 matched</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-stage active">
+              <span class="pipeline-icon">⚙️</span>
+              <span class="pipeline-label">Feature Generation</span>
+              <span class="pipeline-count">42 features</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-stage">
+              <span class="pipeline-icon">✅</span>
+              <span class="pipeline-label">ML-Ready</span>
+              <span class="pipeline-count">Output</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature Categories -->
+        <div class="card-grid card-grid-2 mb-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📊 Behavioral Features (18)</span>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Feature</th><th>Type</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>page_views_7d</td><td><span class="badge badge-cyan">INT</span></td><td>GA4</td></tr>
+                <tr><td>page_views_30d</td><td><span class="badge badge-cyan">INT</span></td><td>GA4</td></tr>
+                <tr><td>avg_session_duration_sec</td><td><span class="badge badge-accent">FLOAT</span></td><td>GA4</td></tr>
+                <tr><td>property_searches_count</td><td><span class="badge badge-cyan">INT</span></td><td>GA4</td></tr>
+                <tr><td>brochure_downloads</td><td><span class="badge badge-cyan">INT</span></td><td>GA4</td></tr>
+                <tr><td>site_visit_requests</td><td><span class="badge badge-cyan">INT</span></td><td>GA4+CRM</td></tr>
+                <tr><td>emi_calculator_usage</td><td><span class="badge badge-primary">BOOL</span></td><td>GA4</td></tr>
+                <tr><td>virtual_tour_views</td><td><span class="badge badge-cyan">INT</span></td><td>GA4</td></tr>
+                <tr><td>contact_agent_clicks</td><td><span class="badge badge-cyan">INT</span></td><td>GA4</td></tr>
+                <tr><td>days_since_first_visit</td><td><span class="badge badge-cyan">INT</span></td><td>GA4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">👤 Demographic Features (12)</span>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Feature</th><th>Type</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>income_bracket_encoded</td><td><span class="badge badge-cyan">INT</span></td><td>CRM</td></tr>
+                <tr><td>property_type_encoded</td><td><span class="badge badge-cyan">INT</span></td><td>CRM</td></tr>
+                <tr><td>pincode_demand_index</td><td><span class="badge badge-accent">FLOAT</span></td><td>Derived</td></tr>
+                <tr><td>city_tier</td><td><span class="badge badge-cyan">INT</span></td><td>Derived</td></tr>
+                <tr><td>source_channel_encoded</td><td><span class="badge badge-cyan">INT</span></td><td>CRM</td></tr>
+                <tr><td>is_nri_flag</td><td><span class="badge badge-primary">BOOL</span></td><td>Derived</td></tr>
+                <tr><td>price_range_bucket</td><td><span class="badge badge-cyan">INT</span></td><td>CRM+GA4</td></tr>
+                <tr><td>budget_to_income_ratio</td><td><span class="badge badge-accent">FLOAT</span></td><td>Derived</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-grid card-grid-2 mb-2">
+          <!-- Engagement Features -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📣 Ad Engagement Features (8)</span>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Feature</th><th>Type</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>gads_clicks_30d</td><td><span class="badge badge-cyan">INT</span></td><td>Google Ads</td></tr>
+                <tr><td>gads_impressions_30d</td><td><span class="badge badge-cyan">INT</span></td><td>Google Ads</td></tr>
+                <tr><td>gads_ctr</td><td><span class="badge badge-accent">FLOAT</span></td><td>Google Ads</td></tr>
+                <tr><td>dv360_views</td><td><span class="badge badge-cyan">INT</span></td><td>DV360</td></tr>
+                <tr><td>cross_device_sessions</td><td><span class="badge badge-cyan">INT</span></td><td>GA4</td></tr>
+                <tr><td>remarketing_touches</td><td><span class="badge badge-cyan">INT</span></td><td>CM360</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Temporal Features -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">⏰ Temporal Features (4)</span>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Feature</th><th>Type</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>recency_score</td><td><span class="badge badge-accent">FLOAT</span></td><td>Derived</td></tr>
+                <tr><td>frequency_7d</td><td><span class="badge badge-cyan">INT</span></td><td>GA4</td></tr>
+                <tr><td>momentum_score</td><td><span class="badge badge-accent">FLOAT</span></td><td>Derived</td></tr>
+                <tr><td>weekend_activity_ratio</td><td><span class="badge badge-accent">FLOAT</span></td><td>GA4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sample Feature SQL -->
+        <div class="card mb-2">
+          <div class="card-header">
+            <span class="card-title">💾 Sample BigQuery SQL — Feature Generation</span>
+            <button class="badge badge-primary" onclick="toggleElement('sqlBlock')" style="cursor:pointer;">Toggle SQL</button>
+          </div>
+          <div class="code-block" id="sqlBlock">
+<span class="comment">-- Feature Engineering SQL for Propensity Model</span>
+<span class="keyword">CREATE OR REPLACE TABLE</span> \`apex_ai.features.propensity_features\` <span class="keyword">AS</span>
+<span class="keyword">SELECT</span>
+  c.customer_id,
+  <span class="comment">-- Behavioral signals</span>
+  <span class="keyword">COUNTIF</span>(e.event_name = <span class="string">'page_view'</span>
+    <span class="keyword">AND</span> e.event_date >= DATE_SUB(CURRENT_DATE(), <span class="keyword">INTERVAL</span> <span class="number">7</span> DAY))
+    <span class="keyword">AS</span> page_views_7d,
+  <span class="keyword">AVG</span>(e.engagement_time_msec) / <span class="number">1000</span> <span class="keyword">AS</span> avg_session_duration_sec,
+  <span class="keyword">COUNTIF</span>(e.event_name = <span class="string">'search'</span>) <span class="keyword">AS</span> property_searches_count,
+  <span class="keyword">COUNTIF</span>(e.event_name = <span class="string">'file_download'</span>) <span class="keyword">AS</span> brochure_downloads,
+  <span class="keyword">COUNTIF</span>(e.event_name = <span class="string">'site_visit_request'</span>) <span class="keyword">AS</span> site_visit_requests,
+  <span class="keyword">MAX</span>(<span class="keyword">IF</span>(e.event_name = <span class="string">'emi_calculator'</span>, <span class="number">1</span>, <span class="number">0</span>)) <span class="keyword">AS</span> emi_calculator_usage,
+  <span class="comment">-- Temporal</span>
+  DATE_DIFF(CURRENT_DATE(), <span class="keyword">MIN</span>(e.event_date), DAY) <span class="keyword">AS</span> days_since_first_visit,
+  <span class="comment">-- Geo enrichment</span>
+  g.demand_index <span class="keyword">AS</span> pincode_demand_index,
+  <span class="comment">-- Income encoding</span>
+  <span class="keyword">CASE</span> c.income_bracket
+    <span class="keyword">WHEN</span> <span class="string">'2Cr+'</span> <span class="keyword">THEN</span> <span class="number">5</span>
+    <span class="keyword">WHEN</span> <span class="string">'1Cr-2Cr'</span> <span class="keyword">THEN</span> <span class="number">4</span>
+    <span class="keyword">WHEN</span> <span class="string">'50L-1Cr'</span> <span class="keyword">THEN</span> <span class="number">3</span>
+    <span class="keyword">WHEN</span> <span class="string">'25L-50L'</span> <span class="keyword">THEN</span> <span class="number">2</span>
+    <span class="keyword">ELSE</span> <span class="number">1</span>
+  <span class="keyword">END AS</span> income_bracket_encoded
+<span class="keyword">FROM</span> \`apex_ai.audience_intelligence.unified_customers\` c
+<span class="keyword">LEFT JOIN</span> \`apex_ai.analytics.ga4_events\` e <span class="keyword">ON</span> c.ga4_user_id = e.user_pseudo_id
+<span class="keyword">LEFT JOIN</span> \`apex_ai.geo.pincode_demand\` g <span class="keyword">ON</span> c.pincode = g.pincode
+<span class="keyword">GROUP BY</span> c.customer_id, c.income_bracket, g.demand_index;
+          </div>
+        </div>
+
+        <!-- Retraining Cadence -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🔄 Pipeline & Retraining Schedule</span>
+          </div>
+          <div class="card-grid card-grid-2" style="margin-top:1rem;">
+            <div>
+              <div class="form-group">
+                <label class="form-label">Feature Pipeline Frequency</label>
+                <select class="form-select" id="pipelineFreq" onchange="saveSession('pipelineFreq', this.value)">
+                  <option value="daily" selected>Daily (Recommended)</option>
+                  <option value="hourly">Hourly</option>
+                  <option value="weekly">Weekly</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Model Retraining Cadence</label>
+                <select class="form-select" id="retrainCadence" onchange="saveSession('retrainCadence', this.value)">
+                  <option value="monthly">Monthly (POC Phase)</option>
+                  <option value="weekly">Weekly (Scale Phase)</option>
+                  <option value="biweekly">Bi-Weekly</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <div class="stat-card" style="margin-bottom:0.75rem;">
+                <div class="stat-label">Next Feature Pipeline Run</div>
+                <div class="stat-value text-sm" style="font-size:1.1rem;">10-04-2026 02:00 IST</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Next Model Retrain</div>
+                <div class="stat-value text-sm" style="font-size:1.1rem;">01-05-2026 03:00 IST</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="app-footer" id="appFooter"></footer>
+    </div>
+  </div>
+  <div id="aiAdvisorRoot"></div>
+
+  <script src="../js/dataSimulator.js"></script>
+  <script src="../js/uiInteractions.js"></script>
+  <script src="../js/advisorAgent.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp('feature-engineering');
+      // Apply vertical-aware labels
+      const vc = getVertical();
+      document.querySelector('.page-title').textContent = 'Feature Engineering & Pipeline';
+      // Relabel feature names based on vertical
+      document.querySelectorAll('.data-table td').forEach(td => {
+        const orig = td.textContent.trim();
+        if (orig === 'property_searches_count') td.textContent = vt('item_search').toLowerCase().replace(/ /g,'_') + '_count';
+        if (orig === 'brochure_downloads') td.textContent = vt('brochure_download').toLowerCase().replace(/ /g,'_') + 's';
+        if (orig === 'site_visit_requests') td.textContent = vt('site_visit').toLowerCase().replace(/ /g,'_') + 's';
+        if (orig === 'emi_calculator_usage') td.textContent = vt('emi_calculator').toLowerCase().replace(/ /g,'_') + '_usage';
+        if (orig === 'virtual_tour_views') td.textContent = vt('virtual_tour').toLowerCase().replace(/ /g,'_') + '_views';
+        if (orig === 'contact_agent_clicks') td.textContent = vt('contact_agent').toLowerCase().replace(/ /g,'_') + '_clicks';
+      });
+      const freq = loadSession('pipelineFreq');
+      if (freq) document.getElementById('pipelineFreq').value = freq;
+      const cadence = loadSession('retrainCadence');
+      if (cadence) document.getElementById('retrainCadence').value = cadence;
+    });
+  </script>
+</body>
+</html>
