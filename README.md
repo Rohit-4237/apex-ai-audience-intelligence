@@ -1,6 +1,6 @@
 # APEX AI — Audience Intelligence Platform
 
-> Interactive wireframe prototype for PwC × Google GTech — AI-led AdTech solution for Indian real-estate advertisers spending ₹2-10 Crore/month.
+> Interactive wireframe prototype for AI-led AdTech solution for Indian  advertisers spending ₹2-10 Crore/month.
 
 ---
 
